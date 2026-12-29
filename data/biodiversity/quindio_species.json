@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "species": [
+    {
+      "id": "BIO-PALMA-CERA",
+      "name": "Palma de cera del Quindío (Ceroxylon quindiuense)",
+      "description": "Palma endémica de los bosques húmedos de montaña y bosques de niebla andinos (rango aproximado entre 1.600 y 3.100 msnm). Reconocida como la palma más alta del mundo y declarada Árbol Nacional y Símbolo Patrio de Colombia mediante la Ley 61 de 1985, que prohíbe expresamente su tala.",
+      "category": "biodiversity",
+      "location": "Cordillera Central (incluye Valle de Cocora en Salento y cuenca Toche/Tochecito)",
+      "department": "Quindío",
+      "municipality": "Salento",
+      "coordinates": null,
+      "conservation_rule": "Especie protegida: prohibida su tala, extracción o uso de sus ramos. En el juego solo se registra mediante observación o fotografía.",
+      "source_ids": ["SRC-LEY-61-1985", "SRC-HUMBOLDT-PALMA"],
+      "institution": "Congreso de la República / Instituto Humboldt",
+      "url": "https://www.humboldt.org.co/",
+      "publication_date": null,
+      "reference_section": "Ley 61 de 1985 y Biomodelos",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Sus mayores densidades poblacionales se comparten entre Quindío y Tolima (cuenca del río Tochecito)."
+    },
+    {
+      "id": "BIO-LORO-OREJIAMARILLO",
+      "name": "Loro orejiamarillo (Ognorhynchus icterotis)",
+      "description": "Ave andina amenazada estrechamente asociada a los bosques de niebla y palmares de cera, donde encuentra refugio y alimento.",
+      "category": "biodiversity",
+      "location": "Bosques andinos y palmares de cera de la cordillera Central",
+      "department": "Quindío",
+      "municipality": null,
+      "coordinates": null,
+      "conservation_rule": "Observación silenciosa a distancia; nunca alterar nidos ni reproducir llamados artificiales.",
+      "source_ids": ["SRC-HUMBOLDT-PALMA"],
+      "institution": "Instituto Humboldt",
+      "url": "https://www.humboldt.org.co/",
+      "publication_date": null,
+      "reference_section": "Conservación de palmares y fauna asociada",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Pendiente ampliar ficha con estado UICN/nacional actualizado desde fuente primaria."
+    },
+    {
+      "id": "BIO-PERICO-PARAMUNO",
+      "name": "Perico paramuno (Leptopsittaca branickii)",
+      "description": "Especie de ave andina asociada a los ecosistemas de bosque altoandino y palmares de cera en la cordillera Central.",
+      "category": "biodiversity",
+      "location": "Bosques altoandinos de la cordillera Central",
+      "department": "Quindío",
+      "municipality": null,
+      "coordinates": null,
+      "conservation_rule": "No perturbar bandadas ni zonas de anidación.",
+      "source_ids": ["SRC-HUMBOLDT-PALMA"],
+      "institution": "Instituto Humboldt",
+      "url": "https://www.humboldt.org.co/",
+      "publication_date": null,
+      "reference_section": "Conservación de palmares y fauna asociada",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Pendiente ampliar ficha con estado de amenaza y distribución detallada."
+    }
+  ]
+}

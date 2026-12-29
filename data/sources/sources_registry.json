@@ -58,6 +58,28 @@
       "notes": "Marco legal nacional que incluye los 51 municipios del PCC UNESCO y los 35 municipios cafeteros del Huila. No modifica la inscripción original UNESCO."
     },
     {
+      "id": "SRC-LEY-61-1985",
+      "institution": "Congreso de la República de Colombia / Función Pública",
+      "title": "Ley 61 de 1985 (Árbol Nacional: palma de cera)",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=370",
+      "publication_date": "1985-09-16",
+      "reference_section": "Artículos 1° a 3° (declaratoria y prohibición de tala)",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Declara a Ceroxylon quindiuense como Árbol Nacional y Símbolo Patrio de Colombia y prohíbe expresamente su tala."
+    },
+    {
+      "id": "SRC-HUMBOLDT-PALMA",
+      "institution": "Instituto de Investigación de Recursos Biológicos Alexander von Humboldt",
+      "title": "Estudios de distribución y conservación de Ceroxylon quindiuense y aves asociadas",
+      "url": "https://www.humboldt.org.co/",
+      "publication_date": null,
+      "reference_section": "Publicaciones sobre bosques andinos, niebla y Biomodelos",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Documenta rango altitudinal aproximado (1.600–3.100 msnm) y especies asociadas como Ognorhynchus icterotis y Leptopsittaca branickii."
+    },
+    {
       "id": "SRC-GODOT-4",
       "institution": "Godot Engine",
       "title": "Godot Engine 4.x (4.8-stable)",

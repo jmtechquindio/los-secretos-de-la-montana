@@ -1,0 +1,10 @@
+# Godot 4+ cache & generated files
+.godot/
+*.translation
+export_presets.cfg
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

@@ -44,10 +44,12 @@ def validate() -> int:
     zones_path = DATA_DIR / "pcc" / "zones.json"
     departments_path = DATA_DIR / "departments" / "departments.json"
     quindio_path = DATA_DIR / "municipalities" / "quindio_zona_d.json"
+    species_path = DATA_DIR / "biodiversity" / "quindio_species.json"
+    destinations_path = DATA_DIR / "destinations" / "quindio_destinations.json"
     missions_path = DATA_DIR / "missions" / "prototype_missions.json"
     dialogues_path = DATA_DIR / "heritage" / "prototype_dialogues.json"
 
-    for p in (sources_path, overview_path, zones_path, departments_path, quindio_path, missions_path, dialogues_path):
+    for p in (sources_path, overview_path, zones_path, departments_path, quindio_path, species_path, destinations_path, missions_path, dialogues_path):
         if not p.exists():
             errors.append(f"Archivo faltante: {p.relative_to(ROOT)}")
     if errors:
@@ -135,6 +137,15 @@ def validate() -> int:
         if m.get("unesco_zone") not in zone_ids:
             errors.append(f"quindio_zona_d.json ({m.get('id')}): zona inexistente '{m.get('unesco_zone')}'")
 
+    # 5b. Biodiversidad y destinos Quindío
+    species = load_json(species_path).get("species", [])
+    for s in species:
+        check_record(s, "quindio_species.json")
+
+    destinations = load_json(destinations_path).get("destinations", [])
+    for dest in destinations:
+        check_record(dest, "quindio_destinations.json")
+
     # 6. Misiones y diálogos
     mission_required = (REQUIRED_RECORD_FIELDS - {"name"}) | {"title", "objectives"}
     missions = load_json(missions_path).get("missions", [])
@@ -162,6 +173,7 @@ def validate() -> int:
     print(f"Fuentes registradas: {len(source_ids)}")
     print(f"Registros auditados: {len(seen_ids)}")
     print(f"Departamentos: {len(departments)} | Municipios Quindío (Zona D): {len(municipalities)}")
+    print(f"Especies: {len(species)} | Destinos turísticos: {len(destinations)}")
     print(f"Misiones: {len(missions)} | Diálogos NPC: {len(dialogues)}")
     print(f"Referencias res:// verificadas: {checked_refs}")
     print(f"Suma área principal (ha): {main_sum} | Amortiguamiento (ha): {buffer_sum}")

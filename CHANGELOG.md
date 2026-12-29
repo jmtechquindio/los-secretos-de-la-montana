@@ -2,6 +2,20 @@
 
 Todos los cambios relevantes de **Los Secretos de la Montaña** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.3.0] - 2026-12-29 — Godot 4.8 instalado + Datos verificados Fase 3 (Quindío)
+
+### Agregado
+- Instalación local verificada de **Godot Engine 4.8-stable** (`4.8.stable.official.6b1d9928d`) vía `winget`.
+- Fichas verificadas de biodiversidad (`data/biodiversity/quindio_species.json`): palma de cera (*Ceroxylon quindiuense*), loro orejiamarillo (*Ognorhynchus icterotis*) y perico paramuno (*Leptopsittaca branickii*).
+- Fichas turísticas de referencia (`data/destinations/quindio_destinations.json`): Salento y Valle de Cocora, y Filandia (tarifas y horarios marcados `EN REVISIÓN`).
+- Nuevas fuentes en `data/sources/sources_registry.json`: Ley 61 de 1985 (`SRC-LEY-61-1985`) e Instituto Humboldt (`SRC-HUMBOLDT-PALMA`).
+- Carga automática de especies y destinos en `KnowledgeManager` (`TourismManager.register_destination`).
+- `.gitignore` para excluir `.godot/` y caché de Python.
+
+### Verificado
+- `godot --headless --path . --import` y `--quit`: **0 errores, 0 advertencias**.
+- `python tests/data_validation/validate_data.py`: **APROBADO (0 errores)**.
+
 ## [0.2.0] - 2026-12-29 — Fase 2: Prototipo Jugable (Base Godot 4.x)
 
 ### Agregado

@@ -8,6 +8,8 @@ const OVERVIEW_PATH: String = "res://data/pcc/overview.json"
 const ZONES_PATH: String = "res://data/pcc/zones.json"
 const DEPARTMENTS_PATH: String = "res://data/departments/departments.json"
 const QUINDIO_MUNICIPALITIES_PATH: String = "res://data/municipalities/quindio_zona_d.json"
+const QUINDIO_SPECIES_PATH: String = "res://data/biodiversity/quindio_species.json"
+const QUINDIO_DESTINATIONS_PATH: String = "res://data/destinations/quindio_destinations.json"
 
 var sources_by_id: Dictionary = {}
 var records_by_id: Dictionary = {}
@@ -41,6 +43,15 @@ func load_local_database() -> void:
 	for m in _load_json(QUINDIO_MUNICIPALITIES_PATH).get("municipalities", []):
 		if m is Dictionary and m.has("id"):
 			records_by_id[str(m["id"])] = m
+
+	for s in _load_json(QUINDIO_SPECIES_PATH).get("species", []):
+		if s is Dictionary and s.has("id"):
+			records_by_id[str(s["id"])] = s
+
+	for dest in _load_json(QUINDIO_DESTINATIONS_PATH).get("destinations", []):
+		if dest is Dictionary and dest.has("id"):
+			records_by_id[str(dest["id"])] = dest
+			TourismManager.register_destination(dest)
 
 	knowledge_loaded.emit(records_by_id.size())
 
