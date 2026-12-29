@@ -2,6 +2,12 @@
 
 Todos los cambios relevantes de **Los Secretos de la Montaña** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.5.0] - 2026-12-29 — Menú principal, Mapa Territorial y Fuentes
+
+### Agregado
+- `scenes/main/main_menu.tscn` y `scripts/world/main_menu.gd` como nueva pantalla de inicio (`run/main_scene` en `project.godot`).
+- Opciones de Nueva Aventura, Continuar Partida (detecta `user://save_01.json`), Mapa Territorial del PCC (UNESCO ID 1121), Créditos y Fuentes Documentales, y Salir.
+
 ## [0.4.0] - 2026-12-29 — Fase 3: Primera experiencia conectada en Quindío (Zona D)
 
 ### Agregado
