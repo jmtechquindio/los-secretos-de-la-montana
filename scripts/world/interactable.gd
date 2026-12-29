@@ -1,15 +1,16 @@
 extends Area2D
 class_name Interactable
-## Objeto, señal o NPC interactivo dentro del escenario 2D.
+## Objeto, señal, NPC o portal interactivo dentro del escenario 2D.
 
-signal triggered(interactable_id: String, interaction_type: String)
+signal triggered(interactable_id: String, interaction_type: String, node: Interactable)
 
 @export var interactable_id: String = ""
 @export var display_name: String = "Elemento"
-@export_enum("npc", "examine", "collect_record") var interaction_type: String = "examine"
+@export_enum("npc", "examine", "collect_record", "portal") var interaction_type: String = "examine"
 @export var action_verb: String = "Examinar"
 @export var knowledge_record_id: String = ""
 @export var collectible_category: String = "biodiversidad"
+@export var target_scene_path: String = ""
 @export_multiline var examine_text: String = ""
 
 var consumed: bool = false
@@ -27,7 +28,7 @@ func get_prompt() -> String:
 
 
 func interact() -> void:
-	triggered.emit(interactable_id, interaction_type)
+	triggered.emit(interactable_id, interaction_type, self)
 	if interaction_type == "collect_record" and not consumed:
 		consumed = true
 		InventoryManager.add_item(interactable_id, display_name, "ficha_registro", examine_text, false)
@@ -35,6 +36,8 @@ func interact() -> void:
 		QuestManager.notify_event("collect_record", interactable_id)
 	elif interaction_type == "examine":
 		QuestManager.notify_event("examine", interactable_id)
+	elif interaction_type == "portal" and target_scene_path != "":
+		SceneManager.change_scene(target_scene_path)
 
 
 func _on_body_entered(body: Node) -> void:

@@ -119,6 +119,23 @@ shape = SubResource("RectangleShape2D_trigger")
 color = Color(0.18, 0.58, 0.34, 1)
 polygon = PackedVector2Array(-12, -110, 12, -110, 12, 0, -12, 0)
 
+[node name="PortalPueblo" type="Area2D" parent="Interactables"]
+position = Vector2(2260, 570)
+script = ExtResource("3_inter")
+interactable_id = "PORTAL-TO-PUEBLO"
+display_name = "Camino al Pueblo Cafetero (Salento)"
+interaction_type = "portal"
+action_verb = "Viajar a"
+target_scene_path = "res://scenes/regions/quindio_pueblo.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/PortalPueblo"]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Visual" type="Polygon2D" parent="Interactables/PortalPueblo"]
+color = Color(0.86, 0.64, 0.22, 1)
+polygon = PackedVector2Array(-20, -90, 20, -90, 28, -50, 0, -20, -28, -50)
+
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(220, 570)
 

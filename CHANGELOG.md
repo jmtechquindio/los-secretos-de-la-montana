@@ -2,6 +2,16 @@
 
 Todos los cambios relevantes de **Los Secretos de la Montaña** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.4.0] - 2026-12-29 — Fase 3: Primera experiencia conectada en Quindío (Zona D)
+
+### Agregado
+- 3 escenas 2D conectadas mediante portales (`[E]`):
+  - `scenes/main/main.tscn`: Finca Cafetera de Montaña (Doña Elena, placa PCC, registro de guadual).
+  - `scenes/regions/quindio_pueblo.tscn`: Pueblo Cafetero inspirado en Salento (Don Mateo, punto turístico de Salento, registro de balcón en bahareque y guadua).
+  - `scenes/regions/quindio_bosque.tscn`: Bosque de Niebla y Palma de Cera inspirado en Valle de Cocora (Camila, cartel Ley 61 de 1985, registros de palma de cera y loro orejiamarillo).
+- 3 misiones (`MSN-PROTO-001`, `MSN-QUI-002`, `MSN-QUI-003`) y 3 diálogos ramificados (`NPC-ELENA`, `NPC-MATEO`, `NPC-CAMILA`).
+- Soporte de tipo `portal` en `Interactable` y controlador reutilizable en `main.gd` con lectura dinámica de fichas desde `KnowledgeManager`.
+
 ## [0.3.0] - 2026-12-29 — Godot 4.8 instalado + Datos verificados Fase 3 (Quindío)
 
 ### Agregado

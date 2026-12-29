@@ -28,11 +28,10 @@
         }
       ],
       "characters": ["NPC-ELENA"],
-      "location": "Finca Cafetera de Montaña (prototipo)",
+      "location": "Finca Cafetera de Montaña (Zona D)",
       "requirements": [],
       "consequences": [
-        "Desbloquea el sello inicial de Cultura Cafetera en el Pasaporte del Explorador.",
-        "Habilita la lectura de la ficha del PCC en la Biblioteca de Conocimientos."
+        "Otorga el sello de Cultura Cafetera en el Pasaporte del Explorador."
       ],
       "rewards": {
         "passport_stamp": "cultura_cafetera",
@@ -42,7 +41,97 @@
       "institution": "Los Secretos de la Montaña (Diseño narrativo)",
       "consulted_date": "2026-12-29",
       "verification_status": "FICCIÓN",
-      "notes": "Misión de prototipo (Fase 2). La trama y el personaje son ficción; los datos del PCC en la placa son VERIFICADO."
+      "notes": "Misión 1 de la experiencia inicial en Quindío."
+    },
+    {
+      "id": "MSN-QUI-002",
+      "title": "Memoria en bahareque y guadua",
+      "description": "Llega al pueblo tradicional cafetero, dialoga con Don Mateo sobre la arquitectura de la colonización antioqueña, consulta la ficha turística real y registra un balcón tradicional.",
+      "context": "Escenario inspirado en Salento (Quindío), Zona D del PCC.",
+      "category": "narrative_fiction",
+      "objectives": [
+        {
+          "id": "OBJ-QUI-01",
+          "description": "Conversa con Don Mateo en la calle principal del pueblo.",
+          "type": "talk_npc",
+          "target_id": "NPC-MATEO"
+        },
+        {
+          "id": "OBJ-QUI-02",
+          "description": "Consulta el punto de información turística de Salento.",
+          "type": "examine",
+          "target_id": "OBJ-FICHA-DESTINO-SALENTO"
+        },
+        {
+          "id": "OBJ-QUI-03",
+          "description": "Registra una fotografía del balcón de bahareque y guadua.",
+          "type": "collect_record",
+          "target_id": "COL-FICHA-BAHAREQUE"
+        }
+      ],
+      "characters": ["NPC-MATEO"],
+      "location": "Pueblo cafetero (inspirado en Salento, Quindío)",
+      "requirements": [],
+      "consequences": [
+        "Otorga el sello de Patrimonio Cultural en el Pasaporte del Explorador."
+      ],
+      "rewards": {
+        "passport_stamp": "patrimonio_cultural",
+        "knowledge_ids": ["DEST-QUI-SALENTO-COCORA", "DEST-QUI-FILANDIA"]
+      },
+      "source_ids": ["SRC-PCC-ZONAS", "SRC-PCC-MUNI"],
+      "institution": "Los Secretos de la Montaña (Diseño narrativo)",
+      "consulted_date": "2026-12-29",
+      "verification_status": "FICCIÓN",
+      "notes": "Misión 2 de la experiencia inicial en Quindío."
+    },
+    {
+      "id": "MSN-QUI-003",
+      "title": "Guardianes del bosque de niebla",
+      "description": "Explora el bosque andino, conversa con Camila, revisa la Ley 61 de 1985 y registra fotográficamente la palma de cera y el loro orejiamarillo sin perturbar el ecosistema.",
+      "context": "Escenario inspirado en el Valle de Cocora (Salento, Quindío).",
+      "category": "narrative_fiction",
+      "objectives": [
+        {
+          "id": "OBJ-BOS-01",
+          "description": "Conversa con Camila a la entrada del bosque de niebla.",
+          "type": "talk_npc",
+          "target_id": "NPC-CAMILA"
+        },
+        {
+          "id": "OBJ-BOS-02",
+          "description": "Examina el cartel informativo sobre la Ley 61 de 1985.",
+          "type": "examine",
+          "target_id": "OBJ-CARTEL-LEY-61"
+        },
+        {
+          "id": "OBJ-BOS-03",
+          "description": "Registra fotográficamente la palma de cera (sin extracción).",
+          "type": "collect_record",
+          "target_id": "COL-FICHA-PALMA-CERA"
+        },
+        {
+          "id": "OBJ-BOS-04",
+          "description": "Registra un avistamiento silencioso del loro orejiamarillo.",
+          "type": "collect_record",
+          "target_id": "COL-FICHA-LORO"
+        }
+      ],
+      "characters": ["NPC-CAMILA"],
+      "location": "Bosque de niebla y palma de cera (Valle de Cocora)",
+      "requirements": [],
+      "consequences": [
+        "Otorga el sello de Biodiversidad en el Pasaporte del Explorador."
+      ],
+      "rewards": {
+        "passport_stamp": "biodiversidad",
+        "knowledge_ids": ["BIO-PALMA-CERA", "BIO-LORO-OREJIAMARILLO", "BIO-PERICO-PARAMUNO"]
+      },
+      "source_ids": ["SRC-LEY-61-1985", "SRC-HUMBOLDT-PALMA"],
+      "institution": "Los Secretos de la Montaña (Diseño narrativo)",
+      "consulted_date": "2026-12-29",
+      "verification_status": "FICCIÓN",
+      "notes": "Misión 3 de la experiencia inicial en Quindío."
     }
   ]
 }

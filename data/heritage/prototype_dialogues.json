@@ -8,32 +8,70 @@
         {
           "text": "Buenos días, Explorador. Qué bueno verte caminar despacio por la finca; la montaña se entiende mejor cuando uno escucha.",
           "choices": [
-            {
-              "label": "¿Qué significa ese mapa antiguo que encontré?",
-              "next": 1
-            },
-            {
-              "label": "¿Qué debo cuidar al recorrer el sendero?",
-              "next": 2
-            }
+            { "label": "¿Qué significa ese mapa antiguo que encontré?", "next": 1 },
+            { "label": "¿Qué debo cuidar al recorrer el sendero?", "next": 2 }
           ]
         },
         {
-          "text": "Ese mapa es un cuento viejo que guarda pistas sobre cómo las familias y el bosque conviven aquí. No señala tesoros escondidos, sino saberes. Mira la placa del PCC y registra el guadual en tu libreta.",
+          "text": "Ese mapa es un cuento viejo que guarda pistas sobre cómo las familias y el bosque conviven aquí. Mira la placa del PCC, registra el guadual y luego toma el camino de la derecha hacia el pueblo.",
           "choices": [
-            {
-              "label": "Gracias, voy a explorarlo con cuidado.",
-              "next": -1
-            }
+            { "label": "Gracias, iré a explorarlo con cuidado.", "next": -1 }
           ]
         },
         {
           "text": "No te salgas del camino, respeta el agua y nunca arranques plantas ni nidos. Si quieres llevarte algo de la montaña, que sea un buen apunte o una fotografía.",
           "choices": [
-            {
-              "label": "Anotado. Así lo haré.",
-              "next": -1
-            }
+            { "label": "Anotado. Así lo haré.", "next": -1 }
+          ]
+        }
+      ]
+    },
+    "NPC-MATEO": {
+      "speaker": "Don Mateo",
+      "verification_status": "FICCIÓN",
+      "lines": [
+        {
+          "text": "Bienvenido al pueblo. Estas casas en bahareque y guadua cuentan cómo nuestras familias aprendieron a construir sobre la montaña para resistir los temblores.",
+          "choices": [
+            { "label": "¿Por qué es tan importante conservar la arquitectura?", "next": 1 },
+            { "label": "¿Qué me recomienda antes de subir al bosque?", "next": 2 }
+          ]
+        },
+        {
+          "text": "Porque cada balcón y cada técnica local guarda memoria viva. Si visitas municipios vecinos como Filandia o Salento, pregunta por el oficio de sus artesanos.",
+          "choices": [
+            { "label": "Lo tendré muy presente.", "next": -1 }
+          ]
+        },
+        {
+          "text": "Revisa el punto de información turística para verificar qué está confirmado y qué requiere revisión antes de ir. Y allá arriba, respeta los senderos autorizados.",
+          "choices": [
+            { "label": "Gracias, Don Mateo.", "next": -1 }
+          ]
+        }
+      ]
+    },
+    "NPC-CAMILA": {
+      "speaker": "Camila",
+      "verification_status": "FICCIÓN",
+      "lines": [
+        {
+          "text": "Hola, baja un poco la voz cerca de las palmas. En el bosque de niebla el silencio nos permite observar sin estresar a las aves.",
+          "choices": [
+            { "label": "¿Por qué protegen tanto la palma de cera?", "next": 1 },
+            { "label": "¿Qué aves habitan este ecosistema?", "next": 2 }
+          ]
+        },
+        {
+          "text": "Es nuestro Árbol Nacional desde la Ley 61 de 1985 y su tala está prohibida. Además, su ecosistema sostiene la vida de muchas especies andinas.",
+          "choices": [
+            { "label": "Solo tomaré una foto para mi libreta.", "next": -1 }
+          ]
+        },
+        {
+          "text": "Aquí se han documentado especies amenazadas como el loro orejiamarillo y el perico paramuno. Si los ves, observa desde el sendero y sin usar llamados artificiales.",
+          "choices": [
+            { "label": "Perfecto, gracias por la guía.", "next": -1 }
           ]
         }
       ]
