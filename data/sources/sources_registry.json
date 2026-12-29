@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "last_updated": "2026-12-29",
+  "sources": [
+    {
+      "id": "SRC-UNESCO-1121",
+      "institution": "UNESCO World Heritage Centre",
+      "title": "Paisaje Cultural Cafetero de Colombia (ID 1121)",
+      "url": "https://whc.unesco.org/es/list/1121",
+      "publication_date": null,
+      "reference_section": "Descripción y superficies de los 6 componentes (1121-001 a 1121-006)",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Confirma inscripción como bien en serie con 6 zonas en Caldas, Quindío, Risaralda y Valle del Cauca."
+    },
+    {
+      "id": "SRC-PCC-AREAS",
+      "institution": "Paisaje Cultural Cafetero de Colombia (Sitio oficial)",
+      "title": "Áreas del PCC",
+      "url": "https://paisajeculturalcafetero.org.co/areas-del-pcc/",
+      "publication_date": null,
+      "reference_section": "Área principal y área de amortiguamiento",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "141.120 ha área principal (47 municipios, 411 veredas, 14 cascos urbanos) y 207.000 ha amortiguamiento (4 municipios adicionales, 447 veredas, 17 cascos urbanos)."
+    },
+    {
+      "id": "SRC-PCC-ZONAS",
+      "institution": "Paisaje Cultural Cafetero de Colombia (Sitio oficial)",
+      "title": "Las seis zonas del PCC",
+      "url": "https://paisajeculturalcafetero.org.co/seis-zonas/",
+      "publication_date": null,
+      "reference_section": "Seis zonas representativas (A–F)",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Referencia departamental y municipal de las zonas A a F."
+    },
+    {
+      "id": "SRC-PCC-MUNI",
+      "institution": "Paisaje Cultural Cafetero de Colombia (Sitio oficial)",
+      "title": "Nuestros municipios",
+      "url": "https://paisajeculturalcafetero.org.co/nuestros-municipios/",
+      "publication_date": null,
+      "reference_section": "Listado por departamento (51 municipios)",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Pendiente extracción individual completa con código DIVIPOLA para data/municipalities/."
+    },
+    {
+      "id": "SRC-LEY-2245",
+      "institution": "Presidencia de la República de Colombia / DAPRE",
+      "title": "Ley 2245 del 11 de julio de 2022",
+      "url": "https://dapre.presidencia.gov.co/normativa/normativa/LEY%202245%20DE%2011%20DE%20JULIO%20DE%202022.pdf",
+      "publication_date": "2022-07-11",
+      "reference_section": "Artículo 3° (delimitación como Patrimonio Cultural de la Nación)",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Marco legal nacional que incluye los 51 municipios del PCC UNESCO y los 35 municipios cafeteros del Huila. No modifica la inscripción original UNESCO."
+    },
+    {
+      "id": "SRC-GODOT-4",
+      "institution": "Godot Engine",
+      "title": "Godot Engine 4.x (4.8-stable)",
+      "url": "https://godotengine.org/",
+      "publication_date": "2026-12-10",
+      "reference_section": "Página oficial y lanzamientos",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Motor seleccionado para el desarrollo."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "id": "PCC-OVERVIEW-001",
+  "name": "Paisaje Cultural Cafetero de Colombia (PCC)",
+  "description": "Bien en serie inscrito en la Lista del Patrimonio Mundial de la UNESCO (ID 1121), conformado por seis zonas discontinuas en Caldas, Quindío, Risaralda y Valle del Cauca.",
+  "category": "pcc_overview",
+  "unesco_id": "1121",
+  "location": "Cordilleras Central y Occidental de los Andes",
+  "department": "Caldas, Quindío, Risaralda, Valle del Cauca",
+  "municipality": null,
+  "coordinates": null,
+  "metrics": {
+    "main_area_ha": 141120,
+    "main_area_rural_ha": 140046,
+    "main_area_urban_ha": 1074,
+    "buffer_area_ha": 207000,
+    "main_municipalities_count": 47,
+    "buffer_only_municipalities_count": 4,
+    "total_unesco_municipalities_count": 51,
+    "main_veredas_count": 411,
+    "buffer_veredas_count": 447,
+    "main_urban_centers_count": 14,
+    "buffer_urban_centers_count": 17,
+    "zones_count": 6
+  },
+  "national_framework_distinction": {
+    "law": "Ley 2245 de 2022",
+    "date": "2022-07-11",
+    "scope": "Reconoce el PCC como Patrimonio Cultural de la Nación e incorpora los 35 municipios cafeteros del Huila además de los 51 municipios de los cuatro departamentos del bien UNESCO.",
+    "is_huila_part_of_original_unesco_inscription": false
+  },
+  "source_ids": [
+    "SRC-UNESCO-1121",
+    "SRC-PCC-AREAS",
+    "SRC-PCC-MUNI",
+    "SRC-LEY-2245"
+  ],
+  "institution": "UNESCO / Federación Nacional de Cafeteros / Ministerio de las Culturas",
+  "url": "https://whc.unesco.org/es/list/1121",
+  "publication_date": null,
+  "reference_section": "Inscripción ID 1121 y Áreas del PCC",
+  "consulted_date": "2026-12-29",
+  "verification_status": "VERIFICADO",
+  "notes": "La diferencia de 1 ha en la suma de las zonas de amortiguamiento por componente (207.001 ha vs 207.000 ha global) responde a redondeo en las fichas fuente."
+}

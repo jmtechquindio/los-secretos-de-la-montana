@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "dialogues": {
+    "NPC-ELENA": {
+      "speaker": "Doña Elena",
+      "verification_status": "FICCIÓN",
+      "lines": [
+        {
+          "text": "Buenos días, Explorador. Qué bueno verte caminar despacio por la finca; la montaña se entiende mejor cuando uno escucha.",
+          "choices": [
+            {
+              "label": "¿Qué significa ese mapa antiguo que encontré?",
+              "next": 1
+            },
+            {
+              "label": "¿Qué debo cuidar al recorrer el sendero?",
+              "next": 2
+            }
+          ]
+        },
+        {
+          "text": "Ese mapa es un cuento viejo que guarda pistas sobre cómo las familias y el bosque conviven aquí. No señala tesoros escondidos, sino saberes. Mira la placa del PCC y registra el guadual en tu libreta.",
+          "choices": [
+            {
+              "label": "Gracias, voy a explorarlo con cuidado.",
+              "next": -1
+            }
+          ]
+        },
+        {
+          "text": "No te salgas del camino, respeta el agua y nunca arranques plantas ni nidos. Si quieres llevarte algo de la montaña, que sea un buen apunte o una fotografía.",
+          "choices": [
+            {
+              "label": "Anotado. Así lo haré.",
+              "next": -1
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

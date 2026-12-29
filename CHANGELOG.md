@@ -1,0 +1,35 @@
+# CHANGELOG
+
+Todos los cambios relevantes de **Los Secretos de la Montaña** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
+
+## [0.2.0] - 2026-12-29 — Fase 2: Prototipo Jugable (Base Godot 4.x)
+
+### Agregado
+- `project.godot` configurado para Godot 4.8 con Autoloads desacoplados y mapa de controles en español/estándar (`A/D`, `Espacio`, `Shift`, `E`, `J`, `M`, `F5/F9`).
+- Módulos GDScript tipados en `scripts/`: `KnowledgeManager`, `InventoryManager`, `CollectibleManager`, `QuestManager`, `DialogueManager`, `TourismManager`, `WorldManager`, `SceneManager`, `MapManager`, `SaveManager`, `AudioManager`, `AccessibilityManager`.
+- Controlador lateral `PlayerController` (`scripts/player/player_controller.gd`), nodos `Interactable` (`scripts/world/interactable.gd`) y orquestador `main.gd`.
+- Escenas `scenes/player/player.tscn` y `scenes/main/main.tscn` con fondo parallax de montaña cafetera, colisiones, NPC Doña Elena, placa informativa del PCC, registro fotográfico del guadual (sin extracción) y HUD/overlays.
+- Nuevos datos JSON: `data/departments/departments.json`, `data/municipalities/quindio_zona_d.json`, `data/missions/prototype_missions.json`, `data/heritage/prototype_dialogues.json`.
+- Ampliación de `tests/data_validation/validate_data.py` para auditar todos los JSON y las referencias `res://` de `project.godot` y `.tscn`.
+
+### Pendiente
+- Instalar Godot Engine 4.8-stable para abrir, ejecutar y probar `main.tscn` en tiempo de ejecución.
+
+## [0.1.0] - 2026-12-29 — Fase 0: Auditoría y Planificación
+
+### Agregado
+- Estructura completa de directorios para proyecto Godot Engine 4.x (`scenes/`, `scripts/`, `data/`, `assets/`, `tests/`, `documentation/`).
+- Inicialización de repositorio Git local.
+- `documentation/GDD/GDD_v0.1.md`: Documento de diseño inicial del juego.
+- `documentation/architecture/ARQUITECTURA_TECNICA.md`: Arquitectura modular, desacoplada y offline-first.
+- `documentation/architecture/ADR-001-motor-y-datos.md`: Decisión de motor (Godot 4.x) y almacenamiento JSON separado del código.
+- `documentation/research/FUNDAMENTACION_PCC.md`: Síntesis territorial verificada de las 6 zonas UNESCO del PCC y distinción explícita frente a la Ley 2245 de 2022 (Huila).
+- `documentation/sources/REGISTRO_FUENTES.md`: Registro de fuentes institucionales consultadas con fecha de consulta y estado de verificación.
+- `documentation/QA/PLAN_QA.md`: Plan de aseguramiento de calidad, criterios de aceptación y estrategia de validación de datos.
+- `data/sources/sources_registry.json`, `data/pcc/zones.json`, `data/pcc/overview.json`: Primeros registros JSON estructurados y trazables.
+- `tests/data_validation/validate_data.py`: Script de validación documental ejecutable sin Godot (verifica fuentes, estados de verificación, duplicados y distinción UNESCO vs. Ley 2245).
+
+### Pendiente
+- Instalación local de **Godot Engine 4.8-stable** (o versión 4.x estable compatible) y plantillas de exportación.
+- Validación detallada del listado completo de los 47 + 4 municipios y coordenadas verificadas antes de iniciar la Fase 3 (primera experiencia en Quindío).
+- Creación de `project.godot` y prototipo jugable (Fase 2).

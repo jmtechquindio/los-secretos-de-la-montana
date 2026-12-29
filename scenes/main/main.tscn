@@ -1,0 +1,184 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="3_inter"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(2400, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(90, 120)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.05, 0)
+
+[node name="Sky" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
+offset_right = 2400.0
+offset_bottom = 720.0
+color = Color(0.75, 0.85, 0.88, 1)
+
+[node name="FarMountains" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.2, 0)
+
+[node name="Range" type="Polygon2D" parent="ParallaxBackground/FarMountains"]
+color = Color(0.32, 0.48, 0.45, 1)
+polygon = PackedVector2Array(0, 620, 0, 340, 320, 210, 680, 310, 1080, 180, 1520, 300, 1960, 190, 2400, 320, 2400, 620)
+
+[node name="MidCoffeeHills" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.45, 0)
+
+[node name="Hills" type="Polygon2D" parent="ParallaxBackground/MidCoffeeHills"]
+color = Color(0.21, 0.41, 0.25, 1)
+polygon = PackedVector2Array(0, 620, 0, 440, 420, 360, 860, 450, 1340, 350, 1820, 430, 2400, 370, 2400, 620)
+
+[node name="Environment" type="StaticBody2D" parent="."]
+
+[node name="GroundVisual" type="ColorRect" parent="Environment"]
+offset_top = 580.0
+offset_right = 2400.0
+offset_bottom = 720.0
+color = Color(0.28, 0.21, 0.14, 1)
+
+[node name="GrassTop" type="ColorRect" parent="Environment"]
+offset_top = 570.0
+offset_right = 2400.0
+offset_bottom = 586.0
+color = Color(0.29, 0.52, 0.22, 1)
+
+[node name="GroundCollision" type="CollisionShape2D" parent="Environment"]
+position = Vector2(1200, 640)
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Environment"]
+position = Vector2(-20, 360)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Environment"]
+position = Vector2(2420, 360)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="NPCElena" type="Area2D" parent="Interactables"]
+position = Vector2(560, 570)
+script = ExtResource("3_inter")
+interactable_id = "NPC-ELENA"
+display_name = "Doña Elena"
+interaction_type = "npc"
+action_verb = "Conversar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/NPCElena"]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Visual" type="Polygon2D" parent="Interactables/NPCElena"]
+color = Color(0.68, 0.31, 0.24, 1)
+polygon = PackedVector2Array(-16, -68, 16, -68, 16, 0, -16, 0)
+
+[node name="PlacaPCC" type="Area2D" parent="Interactables"]
+position = Vector2(1060, 570)
+script = ExtResource("3_inter")
+interactable_id = "OBJ-PLACA-PCC"
+display_name = "Placa del Paisaje Cultural Cafetero"
+interaction_type = "examine"
+action_verb = "Examinar"
+knowledge_record_id = "PCC-OVERVIEW-001"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/PlacaPCC"]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Visual" type="Polygon2D" parent="Interactables/PlacaPCC"]
+color = Color(0.55, 0.38, 0.18, 1)
+polygon = PackedVector2Array(-20, -60, 20, -60, 20, 0, -20, 0)
+
+[node name="FichaGuadual" type="Area2D" parent="Interactables"]
+position = Vector2(1620, 570)
+script = ExtResource("3_inter")
+interactable_id = "COL-FICHA-GUADUAL"
+display_name = "Sendero del Guadual"
+interaction_type = "collect_record"
+action_verb = "Registrar foto"
+collectible_category = "biodiversidad"
+examine_text = "Registro fotográfico respetuoso del guadual del sendero (sin extraer material vegetal)."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/FichaGuadual"]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_trigger")
+
+[node name="Visual" type="Polygon2D" parent="Interactables/FichaGuadual"]
+color = Color(0.18, 0.58, 0.34, 1)
+polygon = PackedVector2Array(-12, -110, 12, -110, 12, 0, -12, 0)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(220, 570)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="StatusLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 1240.0
+offset_bottom = 48.0
+text = "Los Secretos de la Montaña"
+
+[node name="PromptLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 665.0
+offset_right = 900.0
+offset_bottom = 700.0
+text = ""
+
+[node name="DialoguePanel" type="PanelContainer" parent="HUD"]
+visible = false
+offset_left = 140.0
+offset_top = 460.0
+offset_right = 1140.0
+offset_bottom = 660.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/DialoguePanel"]
+layout_mode = 2
+
+[node name="SpeakerLabel" type="Label" parent="HUD/DialoguePanel/VBox"]
+layout_mode = 2
+text = "Personaje"
+
+[node name="DialogueText" type="Label" parent="HUD/DialoguePanel/VBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "..."
+
+[node name="ChoicesBox" type="VBoxContainer" parent="HUD/DialoguePanel/VBox"]
+layout_mode = 2
+
+[node name="OverlayPanel" type="PanelContainer" parent="HUD"]
+visible = false
+offset_left = 160.0
+offset_top = 90.0
+offset_right = 1120.0
+offset_bottom = 610.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/OverlayPanel"]
+layout_mode = 2
+
+[node name="OverlayTitle" type="Label" parent="HUD/OverlayPanel/VBox"]
+layout_mode = 2
+text = "Título"
+
+[node name="OverlayBody" type="RichTextLabel" parent="HUD/OverlayPanel/VBox"]
+custom_minimum_size = Vector2(0, 380)
+layout_mode = 2
+text = ""
+
+[node name="CloseBtn" type="Button" parent="HUD/OverlayPanel/VBox"]
+layout_mode = 2
+text = "Cerrar"

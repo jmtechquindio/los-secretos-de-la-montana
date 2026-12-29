@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "departments": [
+    {
+      "id": "DEP-CALDAS",
+      "name": "Caldas",
+      "divipola_code": "17",
+      "description": "Departamento integrante del Paisaje Cultural Cafetero de Colombia (UNESCO ID 1121), con presencia en las zonas A, C y F.",
+      "category": "department",
+      "unesco_zones": ["PCC-ZONA-A", "PCC-ZONA-C", "PCC-ZONA-F"],
+      "source_ids": ["SRC-UNESCO-1121", "SRC-PCC-ZONAS", "SRC-PCC-MUNI"],
+      "institution": "UNESCO / PCC Colombia",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Pendiente cargar listado completo de municipios y veredas con código DIVIPOLA."
+    },
+    {
+      "id": "DEP-QUINDIO",
+      "name": "Quindío",
+      "divipola_code": "63",
+      "description": "Departamento integrante del Paisaje Cultural Cafetero de Colombia (UNESCO ID 1121), ubicado en la cordillera Central. Sus zonas rurales están representadas en la Zona D.",
+      "category": "department",
+      "unesco_zones": ["PCC-ZONA-D"],
+      "source_ids": ["SRC-UNESCO-1121", "SRC-PCC-ZONAS", "SRC-PCC-MUNI"],
+      "institution": "UNESCO / PCC Colombia",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Departamento seleccionado para la primera experiencia jugable (Fase 3)."
+    },
+    {
+      "id": "DEP-RISARALDA",
+      "name": "Risaralda",
+      "divipola_code": "66",
+      "description": "Departamento integrante del Paisaje Cultural Cafetero de Colombia (UNESCO ID 1121), con presencia en las zonas B, C, D y F.",
+      "category": "department",
+      "unesco_zones": ["PCC-ZONA-B", "PCC-ZONA-C", "PCC-ZONA-D", "PCC-ZONA-F"],
+      "source_ids": ["SRC-UNESCO-1121", "SRC-PCC-ZONAS", "SRC-PCC-MUNI"],
+      "institution": "UNESCO / PCC Colombia",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Pendiente cargar listado completo de municipios y veredas con código DIVIPOLA."
+    },
+    {
+      "id": "DEP-VALLE",
+      "name": "Valle del Cauca",
+      "divipola_code": "76",
+      "description": "Departamento integrante del Paisaje Cultural Cafetero de Colombia (UNESCO ID 1121), con presencia en las zonas D, E y F.",
+      "category": "department",
+      "unesco_zones": ["PCC-ZONA-D", "PCC-ZONA-E", "PCC-ZONA-F"],
+      "source_ids": ["SRC-UNESCO-1121", "SRC-PCC-ZONAS", "SRC-PCC-MUNI"],
+      "institution": "UNESCO / PCC Colombia",
+      "consulted_date": "2026-12-29",
+      "verification_status": "VERIFICADO",
+      "notes": "Pendiente cargar listado completo de municipios y veredas con código DIVIPOLA."
+    }
+  ]
+}

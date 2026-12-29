@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "missions": [
+    {
+      "id": "MSN-PROTO-001",
+      "title": "El mapa entre los cafetales",
+      "description": "Explora la finca cafetera inicial, conversa con Doña Elena, examina la placa del PCC y registra una ficha del sendero sin alterar el entorno.",
+      "context": "Premisa narrativa de ficción ubicada en una finca cafetera inspirada en la Zona D del Paisaje Cultural Cafetero.",
+      "category": "narrative_fiction",
+      "objectives": [
+        {
+          "id": "OBJ-01",
+          "description": "Conversa con Doña Elena junto a la casa de la finca.",
+          "type": "talk_npc",
+          "target_id": "NPC-ELENA"
+        },
+        {
+          "id": "OBJ-02",
+          "description": "Examina la señal informativa del Paisaje Cultural Cafetero.",
+          "type": "examine",
+          "target_id": "OBJ-PLACA-PCC"
+        },
+        {
+          "id": "OBJ-03",
+          "description": "Registra en tu libreta la ficha fotográfica del guadual (sin extraer material vegetal).",
+          "type": "collect_record",
+          "target_id": "COL-FICHA-GUADUAL"
+        }
+      ],
+      "characters": ["NPC-ELENA"],
+      "location": "Finca Cafetera de Montaña (prototipo)",
+      "requirements": [],
+      "consequences": [
+        "Desbloquea el sello inicial de Cultura Cafetera en el Pasaporte del Explorador.",
+        "Habilita la lectura de la ficha del PCC en la Biblioteca de Conocimientos."
+      ],
+      "rewards": {
+        "passport_stamp": "cultura_cafetera",
+        "knowledge_ids": ["PCC-OVERVIEW-001", "PCC-ZONA-D"]
+      },
+      "source_ids": ["SRC-UNESCO-1121", "SRC-PCC-AREAS"],
+      "institution": "Los Secretos de la Montaña (Diseño narrativo)",
+      "consulted_date": "2026-12-29",
+      "verification_status": "FICCIÓN",
+      "notes": "Misión de prototipo (Fase 2). La trama y el personaje son ficción; los datos del PCC en la placa son VERIFICADO."
+    }
+  ]
+}
