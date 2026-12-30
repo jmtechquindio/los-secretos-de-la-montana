@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes de **Los Secretos de la Montaña** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.7.0] - 2026-12-29 — Sprites ilustrados de personajes
+
+### Agregado
+- 4 sprites PNG transparentes en estilo acuarela/gouache (`assets/characters/`): `explorador.png`, `dona_elena.png`, `don_mateo.png` y `camila.png`.
+- Integrados mediante `Sprite2D` en `player.tscn`, `main.tscn`, `quindio_pueblo.tscn` y `quindio_bosque.tscn`, reemplazando los bloques de color.
+- Orientación automática horizontal (`flip_h`) del *Explorador* en `player_controller.gd`.
+
 ## [0.6.0] - 2026-12-29 — Arte 2D ilustrado + Expansión municipal (Caldas, Risaralda, Valle)
 
 ### Agregado

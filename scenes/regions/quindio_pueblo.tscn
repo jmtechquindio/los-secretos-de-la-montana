@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="Script" path="res://scripts/world/interactable.gd" id="3_inter"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/salento_pueblo_bg.jpg" id="4_bg"]
+[ext_resource type="Texture2D" path="res://assets/characters/don_mateo.png" id="5_mateo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(2400, 120)
@@ -87,9 +88,10 @@ action_verb = "Conversar"
 position = Vector2(0, -60)
 shape = SubResource("RectangleShape2D_trigger")
 
-[node name="Visual" type="Polygon2D" parent="Interactables/NPCMateo"]
-color = Color(0.24, 0.42, 0.62, 1)
-polygon = PackedVector2Array(-16, -68, 16, -68, 16, 0, -16, 0)
+[node name="Visual" type="Sprite2D" parent="Interactables/NPCMateo"]
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("5_mateo")
+offset = Vector2(0, -130)
 
 [node name="FichaSalento" type="Area2D" parent="Interactables"]
 position = Vector2(1180, 570)

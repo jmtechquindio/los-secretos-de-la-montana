@@ -13,6 +13,8 @@ signal nearby_interactable_changed(prompt_text: String)
 var nearby_interactables: Array[Interactable] = []
 var movement_locked: bool = false
 
+@onready var sprite: Sprite2D = $Sprite2D
+
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -30,6 +32,8 @@ func _physics_process(delta: float) -> void:
 	var current_speed: float = run_speed if Input.is_action_pressed("run") else walk_speed
 	if direction != 0.0:
 		velocity.x = direction * current_speed
+		if sprite:
+			sprite.flip_h = direction < 0.0
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, current_speed)
 
