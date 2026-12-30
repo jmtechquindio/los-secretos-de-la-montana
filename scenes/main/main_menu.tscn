@@ -41,7 +41,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Card" type="PanelContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(560, 0)
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
 
 [node name="VBox" type="VBoxContainer" parent="CenterContainer/Card"]
@@ -82,8 +82,9 @@ text = "Salir"
 
 [node name="QuickGuide" type="Label" parent="CenterContainer/Card/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
-text = "Controles: A/D mover · Espacio saltar · E interactuar · H ayuda · J pasaporte · M mapa · N musica"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.98, 0.93, 0.72, 1)
+text = "Controles: A/D mover · Espacio saltar · E interactuar\nH ayuda · J pasaporte · M mapa · N musica"
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -107,12 +108,13 @@ layout_mode = 2
 
 [node name="OverlayTitle" type="Label" parent="OverlayPanel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 24
 text = "Información"
 
 [node name="OverlayBody" type="RichTextLabel" parent="OverlayPanel/VBox"]
-custom_minimum_size = Vector2(0, 420)
+custom_minimum_size = Vector2(0, 440)
 layout_mode = 2
+theme_override_font_sizes/normal_font_size = 19
 text = ""
 
 [node name="CloseBtn" type="Button" parent="OverlayPanel/VBox"]

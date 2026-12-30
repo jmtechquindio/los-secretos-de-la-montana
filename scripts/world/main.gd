@@ -199,36 +199,38 @@ func _build_field_guide() -> void:
 
 	guide_panel = PanelContainer.new()
 	guide_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	guide_panel.offset_left = -410.0
+	guide_panel.offset_left = -490.0
 	guide_panel.offset_right = -18.0
-	guide_panel.offset_top = 56.0
-	guide_panel.offset_bottom = 186.0
-	guide_panel.custom_minimum_size = Vector2(392, 110)
+	guide_panel.offset_top = 54.0
+	guide_panel.offset_bottom = 224.0
+	guide_panel.custom_minimum_size = Vector2(472, 150)
 
 	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = Color(0.08, 0.20, 0.14, 0.94)
+	style.bg_color = Color(0.08, 0.20, 0.14, 0.95)
 	style.border_color = Color(0.92, 0.78, 0.40, 1.0)
 	style.set_border_width_all(3)
 	style.set_corner_radius_all(10)
-	style.content_margin_left = 14
-	style.content_margin_right = 14
-	style.content_margin_top = 10
-	style.content_margin_bottom = 10
+	style.content_margin_left = 16
+	style.content_margin_right = 16
+	style.content_margin_top = 12
+	style.content_margin_bottom = 12
 	guide_panel.add_theme_stylebox_override("panel", style)
 
 	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 6)
+	vbox.add_theme_constant_override("separation", 8)
 
 	var header: HBoxContainer = HBoxContainer.new()
+	header.add_theme_constant_override("separation", 8)
 	guide_title_label = Label.new()
 	guide_title_label.text = "GUIA DE CAMPO"
 	guide_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	guide_title_label.add_theme_font_size_override("font_size", 16)
+	guide_title_label.add_theme_font_size_override("font_size", 20)
 	guide_title_label.add_theme_color_override("font_color", Color(0.98, 0.86, 0.48, 1.0))
 
 	guide_hint_btn = Button.new()
 	guide_hint_btn.text = "? Ayuda [H]"
 	guide_hint_btn.focus_mode = Control.FOCUS_NONE
+	guide_hint_btn.add_theme_font_size_override("font_size", 16)
 	guide_hint_btn.pressed.connect(func() -> void:
 		if not DialogueManager.is_active:
 			_show_overlay("Guía de Campo — Cómo jugar", _build_help_text())
@@ -237,6 +239,7 @@ func _build_field_guide() -> void:
 	music_btn = Button.new()
 	music_btn.text = "Musica ON" if AudioManager.music_enabled else "Musica OFF"
 	music_btn.focus_mode = Control.FOCUS_NONE
+	music_btn.add_theme_font_size_override("font_size", 16)
 	music_btn.pressed.connect(_toggle_music_ui)
 
 	header.add_child(guide_title_label)
@@ -245,8 +248,8 @@ func _build_field_guide() -> void:
 
 	guide_text_label = Label.new()
 	guide_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	guide_text_label.add_theme_font_size_override("font_size", 15)
-	guide_text_label.add_theme_color_override("font_color", Color(0.98, 0.99, 0.96, 1.0))
+	guide_text_label.add_theme_font_size_override("font_size", 19)
+	guide_text_label.add_theme_color_override("font_color", Color(0.99, 1.0, 0.97, 1.0))
 	guide_text_label.text = "Cargando recomendacion..."
 
 	vbox.add_child(header)
@@ -254,13 +257,40 @@ func _build_field_guide() -> void:
 	guide_panel.add_child(vbox)
 	guide_root.add_child(guide_panel)
 
-	# Mejora de legibilidad en etiquetas de HUD sobre fondos ilustrados
+	# Mejora de legibilidad y tamaño en HUD, diálogos y ventana de ayuda
+	status_label.add_theme_font_size_override("font_size", 18)
 	status_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
-	status_label.add_theme_color_override("font_outline_color", Color(0.05, 0.1, 0.08, 0.9))
-	status_label.add_theme_constant_override("outline_size", 4)
+	status_label.add_theme_color_override("font_outline_color", Color(0.05, 0.1, 0.08, 0.92))
+	status_label.add_theme_constant_override("outline_size", 5)
+
+	prompt_label.add_theme_font_size_override("font_size", 22)
 	prompt_label.add_theme_color_override("font_color", Color(1.0, 0.93, 0.62, 1.0))
 	prompt_label.add_theme_color_override("font_outline_color", Color(0.05, 0.1, 0.08, 0.95))
-	prompt_label.add_theme_constant_override("outline_size", 5)
+	prompt_label.add_theme_constant_override("outline_size", 6)
+
+	speaker_label.add_theme_font_size_override("font_size", 21)
+	dialogue_text.add_theme_font_size_override("font_size", 19)
+
+	overlay_title.add_theme_font_size_override("font_size", 24)
+	overlay_body.add_theme_font_size_override("normal_font_size", 19)
+	overlay_body.add_theme_font_size_override("bold_font_size", 19)
+	close_overlay_btn.add_theme_font_size_override("font_size", 18)
+
+	var overlay_style: StyleBoxFlat = StyleBoxFlat.new()
+	overlay_style.bg_color = Color(0.07, 0.14, 0.11, 0.96)
+	overlay_style.border_color = Color(0.92, 0.78, 0.40, 1.0)
+	overlay_style.set_border_width_all(3)
+	overlay_style.set_corner_radius_all(10)
+	overlay_style.content_margin_left = 20
+	overlay_style.content_margin_right = 20
+	overlay_style.content_margin_top = 16
+	overlay_style.content_margin_bottom = 16
+	overlay_panel.add_theme_stylebox_override("panel", overlay_style)
+	overlay_panel.offset_left = 110.0
+	overlay_panel.offset_top = 60.0
+	overlay_panel.offset_right = 1170.0
+	overlay_panel.offset_bottom = 660.0
+	overlay_body.custom_minimum_size = Vector2(0, 460)
 
 
 func _update_field_guide() -> void:
