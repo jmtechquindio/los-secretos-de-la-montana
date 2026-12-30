@@ -184,9 +184,9 @@ func _build_level_geometry() -> void:
 	for plat in data["platforms"]:
 		_create_solid(float(plat[0]), float(plat[1]), float(plat[2]), 26.0, Color(0.56, 0.36, 0.16, 1.0), Color(0.76, 0.56, 0.24, 1.0))
 
-	# Matorrales / arbustos cafeteros (obstáculos saltables)
-	for bush in data.get("pipes", []):
-		_create_coffee_bush(float(bush[0]), float(bush[1]))
+	# Cafetales (hileras de matas de café con cerezas rojas, obstáculos saltables)
+	for cafetal in data.get("cafetales", []):
+		_create_coffee_bush(float(cafetal[0]), float(cafetal[1]))
 
 	# Escalera clásica antes de la bandera de meta
 	_create_staircase(float(data["goal_x"]) - 310.0)
@@ -210,39 +210,44 @@ func _build_level_geometry() -> void:
 
 
 func _create_coffee_bush(x: float, height: float) -> void:
-	var w: float = 92.0
+	var w: float = 116.0
 	var y: float = GROUND_Y - height
-	# Colisión sólida invisible para poder saltar encima del matorral
+	# Colisión sólida invisible para poder saltar encima del cafetal
 	_create_solid(x, y, w, height, Color(0, 0, 0, 0), Color(0, 0, 0, 0))
 
 	var root_bush: Node2D = Node2D.new()
 	root_bush.position = Vector2(x + w * 0.5, GROUND_Y)
 
-	# Tronco / ramas bajas oscuras
-	var trunk: ColorRect = ColorRect.new()
-	trunk.offset_left = -14.0
-	trunk.offset_right = 14.0
-	trunk.offset_top = -height * 0.45
-	trunk.offset_bottom = 0.0
-	trunk.color = Color(0.28, 0.18, 0.10, 1.0)
-	root_bush.add_child(trunk)
+	# Dos tallos de cafeto (para que parezca un cafetal en hilera, no un tubo)
+	for tx in [-26.0, 26.0]:
+		var stem: ColorRect = ColorRect.new()
+		stem.offset_left = tx - 5.0
+		stem.offset_right = tx + 5.0
+		stem.offset_top = -height * 0.65
+		stem.offset_bottom = 0.0
+		stem.color = Color(0.32, 0.20, 0.11, 1.0)
+		root_bush.add_child(stem)
 
-	# Capas de follaje redondeado (matorral cafetero denso)
+	# Capas de hojas ovaladas de cafeto (dos matas juntas formando un cafetal)
 	var puffs: Array = [
-		Vector3(-28.0, -height * 0.42, 32.0),
-		Vector3(28.0, -height * 0.42, 32.0),
-		Vector3(0.0, -height * 0.58, 40.0),
-		Vector3(-18.0, -height * 0.72, 28.0),
-		Vector3(18.0, -height * 0.72, 28.0),
-		Vector3(0.0, -height * 0.80, 26.0)
+		Vector3(-34.0, -height * 0.36, 30.0),
+		Vector3(34.0, -height * 0.36, 30.0),
+		Vector3(-24.0, -height * 0.62, 32.0),
+		Vector3(24.0, -height * 0.62, 32.0),
+		Vector3(0.0, -height * 0.50, 34.0),
+		Vector3(-26.0, -height * 0.80, 22.0),
+		Vector3(26.0, -height * 0.80, 22.0),
+		Vector3(0.0, -height * 0.78, 25.0)
 	]
 	var colors: Array[Color] = [
-		Color(0.11, 0.34, 0.16, 1.0),
-		Color(0.12, 0.36, 0.17, 1.0),
-		Color(0.15, 0.44, 0.20, 1.0),
-		Color(0.20, 0.52, 0.24, 1.0),
-		Color(0.22, 0.56, 0.25, 1.0),
-		Color(0.28, 0.64, 0.28, 1.0)
+		Color(0.09, 0.30, 0.14, 1.0),
+		Color(0.10, 0.32, 0.15, 1.0),
+		Color(0.14, 0.42, 0.18, 1.0),
+		Color(0.15, 0.44, 0.19, 1.0),
+		Color(0.18, 0.48, 0.21, 1.0),
+		Color(0.24, 0.58, 0.24, 1.0),
+		Color(0.24, 0.58, 0.24, 1.0),
+		Color(0.30, 0.66, 0.28, 1.0)
 	]
 	for i in puffs.size():
 		var pf: Vector3 = puffs[i]
@@ -251,25 +256,25 @@ func _create_coffee_bush(x: float, height: float) -> void:
 		var pts: PackedVector2Array = PackedVector2Array()
 		for k in 12:
 			var ang: float = TAU * k / 12.0
-			pts.append(Vector2(pf.x + cos(ang) * pf.z, pf.y + sin(ang) * (pf.z * 0.82)))
+			pts.append(Vector2(pf.x + cos(ang) * pf.z, pf.y + sin(ang) * (pf.z * 0.78)))
 		poly.polygon = pts
 		root_bush.add_child(poly)
 
-	# Frutos / cerezas de café rojas decorativas entre las hojas
+	# Cerezas de café rojas y flores blancas (flor de azahar de café)
 	var berries: Array[Vector2] = [
-		Vector2(-24.0, -height * 0.52),
-		Vector2(6.0, -height * 0.74),
-		Vector2(24.0, -height * 0.48),
-		Vector2(-10.0, -height * 0.66),
-		Vector2(18.0, -height * 0.64)
+		Vector2(-38.0, -height * 0.44), Vector2(-22.0, -height * 0.70),
+		Vector2(-8.0, -height * 0.48), Vector2(8.0, -height * 0.74),
+		Vector2(22.0, -height * 0.56), Vector2(36.0, -height * 0.42),
+		Vector2(30.0, -height * 0.76), Vector2(-14.0, -height * 0.60)
 	]
-	for bp in berries:
+	for i in berries.size():
+		var bp: Vector2 = berries[i]
 		var dot: ColorRect = ColorRect.new()
 		dot.offset_left = bp.x - 4.0
 		dot.offset_right = bp.x + 4.0
 		dot.offset_top = bp.y - 4.0
 		dot.offset_bottom = bp.y + 4.0
-		dot.color = Color(0.88, 0.16, 0.20, 1.0)
+		dot.color = Color(0.90, 0.16, 0.18, 1.0) if i % 3 != 0 else Color(0.98, 0.98, 0.90, 1.0)
 		root_bush.add_child(dot)
 
 	add_child(root_bush)
@@ -792,7 +797,7 @@ func _get_level_data(idx: int) -> Dictionary:
 		2:
 			return {
 				"ground_segments": [[0, 960], [1110, 1940], [2100, 2860], [3020, 3600]],
-				"pipes": [[340, 82], [1180, 110], [2200, 96]],
+				"cafetales": [[340, 82], [1180, 110], [2200, 96]],
 				"platforms": [
 					[470, 455, 220], [740, 375, 190], [1300, 445, 240],
 					[1590, 355, 220], [1920, 470, 160], [2340, 440, 220],
@@ -822,7 +827,7 @@ func _get_level_data(idx: int) -> Dictionary:
 		3:
 			return {
 				"ground_segments": [[0, 820], [980, 1680], [1840, 2560], [2720, 3600]],
-				"pipes": [[280, 90], [1050, 112], [1900, 98]],
+				"cafetales": [[280, 90], [1050, 112], [1900, 98]],
 				"platforms": [
 					[400, 455, 200], [640, 355, 180], [860, 470, 120],
 					[1190, 430, 220], [1440, 330, 200], [1720, 450, 120],
@@ -853,7 +858,7 @@ func _get_level_data(idx: int) -> Dictionary:
 		_:
 			return {
 				"ground_segments": [[0, 1050], [1190, 2080], [2230, 3600]],
-				"pipes": [[380, 86], [1260, 108], [2300, 96]],
+				"cafetales": [[380, 86], [1260, 108], [2300, 96]],
 				"platforms": [
 					[520, 460, 220], [790, 385, 180], [1400, 450, 240],
 					[1690, 365, 200], [2440, 455, 220], [2720, 370, 220]
