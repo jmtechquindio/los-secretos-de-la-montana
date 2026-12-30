@@ -191,23 +191,29 @@ func _flash_status(msg: String) -> void:
 
 
 func _build_field_guide() -> void:
+	# Usar un Control raíz a pantalla completa dentro del CanvasLayer para que las anclas funcionen en Web y escritorio
+	var guide_root: Control = Control.new()
+	guide_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	guide_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_layer.add_child(guide_root)
+
 	guide_panel = PanelContainer.new()
-	guide_panel.anchor_left = 1.0
-	guide_panel.anchor_right = 1.0
-	guide_panel.offset_left = -380.0
-	guide_panel.offset_right = -16.0
+	guide_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	guide_panel.offset_left = -410.0
+	guide_panel.offset_right = -18.0
 	guide_panel.offset_top = 56.0
-	guide_panel.offset_bottom = 178.0
+	guide_panel.offset_bottom = 186.0
+	guide_panel.custom_minimum_size = Vector2(392, 110)
 
 	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = Color(0.09, 0.19, 0.15, 0.88)
-	style.border_color = Color(0.84, 0.72, 0.44, 0.9)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(8)
-	style.content_margin_left = 12
-	style.content_margin_right = 12
-	style.content_margin_top = 8
-	style.content_margin_bottom = 8
+	style.bg_color = Color(0.08, 0.20, 0.14, 0.94)
+	style.border_color = Color(0.92, 0.78, 0.40, 1.0)
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(10)
+	style.content_margin_left = 14
+	style.content_margin_right = 14
+	style.content_margin_top = 10
+	style.content_margin_bottom = 10
 	guide_panel.add_theme_stylebox_override("panel", style)
 
 	var vbox: VBoxContainer = VBoxContainer.new()
@@ -215,12 +221,13 @@ func _build_field_guide() -> void:
 
 	var header: HBoxContainer = HBoxContainer.new()
 	guide_title_label = Label.new()
-	guide_title_label.text = "🧭 Guía de Campo"
+	guide_title_label.text = "GUIA DE CAMPO"
 	guide_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	guide_title_label.add_theme_color_override("font_color", Color(0.95, 0.86, 0.58, 1.0))
+	guide_title_label.add_theme_font_size_override("font_size", 16)
+	guide_title_label.add_theme_color_override("font_color", Color(0.98, 0.86, 0.48, 1.0))
 
 	guide_hint_btn = Button.new()
-	guide_hint_btn.text = "? [H]"
+	guide_hint_btn.text = "? Ayuda [H]"
 	guide_hint_btn.focus_mode = Control.FOCUS_NONE
 	guide_hint_btn.pressed.connect(func() -> void:
 		if not DialogueManager.is_active:
@@ -228,7 +235,7 @@ func _build_field_guide() -> void:
 	)
 
 	music_btn = Button.new()
-	music_btn.text = "♪ ON" if AudioManager.music_enabled else "♪ OFF"
+	music_btn.text = "Musica ON" if AudioManager.music_enabled else "Musica OFF"
 	music_btn.focus_mode = Control.FOCUS_NONE
 	music_btn.pressed.connect(_toggle_music_ui)
 
@@ -238,13 +245,14 @@ func _build_field_guide() -> void:
 
 	guide_text_label = Label.new()
 	guide_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	guide_text_label.add_theme_color_override("font_color", Color(0.96, 0.97, 0.94, 1.0))
-	guide_text_label.text = "Cargando recomendación..."
+	guide_text_label.add_theme_font_size_override("font_size", 15)
+	guide_text_label.add_theme_color_override("font_color", Color(0.98, 0.99, 0.96, 1.0))
+	guide_text_label.text = "Cargando recomendacion..."
 
 	vbox.add_child(header)
 	vbox.add_child(guide_text_label)
 	guide_panel.add_child(vbox)
-	hud_layer.add_child(guide_panel)
+	guide_root.add_child(guide_panel)
 
 	# Mejora de legibilidad en etiquetas de HUD sobre fondos ilustrados
 	status_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
@@ -330,7 +338,7 @@ func _format_direction_hint(node: Interactable) -> String:
 func _toggle_music_ui() -> void:
 	var enabled: bool = AudioManager.toggle_music()
 	if music_btn != null:
-		music_btn.text = "♪ ON" if enabled else "♪ OFF"
+		music_btn.text = "Musica ON" if enabled else "Musica OFF"
 	_flash_status("Música regional: %s (pulsa [N] para alternar)" % ("activada" if enabled else "silenciada"))
 
 
