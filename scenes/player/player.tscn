@@ -4,23 +4,25 @@
 [ext_resource type="Texture2D" path="res://assets/characters/explorador.png" id="2_sprite"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
-size = Vector2(44, 118)
+size = Vector2(38, 102)
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -59)
+position = Vector2(0, -51)
 shape = SubResource("RectangleShape2D_player")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.48, 0.48)
+scale = Vector2(0.42, 0.42)
 texture = ExtResource("2_sprite")
 offset = Vector2(0, -130)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(0, -110)
 position_smoothing_enabled = true
+position_smoothing_speed = 7.0
 limit_left = 0
-limit_right = 2400
+limit_right = 3600
+limit_top = -120
 limit_bottom = 720

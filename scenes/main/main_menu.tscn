@@ -56,7 +56,8 @@ horizontal_alignment = 1
 
 [node name="Tagline" type="Label" parent="CenterContainer/Card/VBox"]
 layout_mode = 2
-text = "DESCUBRE LA MONTAÑA. COMPRENDE SU HISTORIA. VIVE EL TERRITORIO."
+theme_override_font_sizes/font_size = 17
+text = "AVENTURA DE PLATAFORMAS EN EL EJE CAFETERO\nSalta, recoge granos de cafe, descubre saberes del PCC y llega a la meta."
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -84,7 +85,7 @@ text = "Salir"
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(0.98, 0.93, 0.72, 1)
-text = "Controles: A/D mover · Espacio saltar · E interactuar\nH ayuda · J pasaporte · M mapa · N musica"
+text = "A/D o Flechas: Mover  ·  Espacio/W/↑: Saltar  ·  Shift: Correr\nGolpea bloques [?] desde abajo  ·  Salta sobre las brocas  ·  N: Musica"
 horizontal_alignment = 1
 autowrap_mode = 2
 

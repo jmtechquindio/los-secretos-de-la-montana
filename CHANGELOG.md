@@ -2,6 +2,19 @@
 
 Todos los cambios relevantes de **Los Secretos de la Montaña** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.0.0] - 2026-12-29 — Rediseño arcade estilo Super Mario Bros en el Eje Cafetero
+
+### Cambiado
+- **Rediseño jugable completo** (`scripts/world/platformer_level.gd` + `scripts/player/player_controller.gd`):
+  - Físicas de plataformas ágiles: salto variable (`Espacio`/`W`/`↑`), *coyote time*, *jump buffer*, correr (`Shift`), *squash & stretch* e invulnerabilidad al recibir daño.
+  - **3 niveles progresivos del Eje Cafetero** con abismos saltables y plataformas de guadua:
+    - `NIVEL 1-1`: Finca Cafetera (`main.tscn`).
+    - `NIVEL 1-2`: Pueblo Cafetero — Salento (`quindio_pueblo.tscn`).
+    - `NIVEL 1-3`: Bosque de Niebla — Valle de Cocora (`quindio_bosque.tscn`).
+  - **Granos de café** recolectables (+100 pts), **bloques `[?]` de Saber Cafetero** que se golpean desde abajo (+150 pts + datos verificados del PCC), **escarabajos broca** que se pisan desde arriba (+200 pts + rebote) y **bandera de meta tricolor**.
+  - HUD arcade limpio y grande (`PUNTOS`, `GRANOS`, `VIDAS ♥♥♥`, `Musica ON/OFF`, `Reiniciar [R]`) y avisos flotantes legibles (`20 px`).
+- **6 efectos de sonido arcade originales** en `assets/audio/` (`sfx_jump`, `sfx_coin`, `sfx_stomp`, `sfx_block`, `sfx_hurt`, `sfx_win`) integrados en `AudioManager`.
+
 ## [0.9.0] - 2026-12-29 — Música regional andina original (pasillo 3/4)
 
 ### Agregado

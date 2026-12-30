@@ -1,16 +1,25 @@
 extends Node
-## Control de audio, música regional andina en bucle y volúmenes independientes.
+## Control de audio, música regional andina en bucle y efectos de sonido arcade.
 
 signal music_toggled(enabled: bool)
 
 const BACKGROUND_MUSIC_PATH: String = "res://assets/audio/musica_montana_cafetera.wav"
+const SFX_PATHS: Dictionary = {
+	"jump": "res://assets/audio/sfx_jump.wav",
+	"coin": "res://assets/audio/sfx_coin.wav",
+	"stomp": "res://assets/audio/sfx_stomp.wav",
+	"block": "res://assets/audio/sfx_block.wav",
+	"hurt": "res://assets/audio/sfx_hurt.wav",
+	"win": "res://assets/audio/sfx_win.wav"
+}
 
-var music_volume: float = 0.65
-var sfx_volume: float = 0.9
+var music_volume: float = 0.52
+var sfx_volume: float = 0.85
 var ambience_volume: float = 0.85
 var music_enabled: bool = true
 
 var _music_player: AudioStreamPlayer
+var _sfx_streams: Dictionary = {}
 
 
 func _ready() -> void:
@@ -29,8 +38,24 @@ func _ready() -> void:
 		_music_player.stream = stream
 		if music_enabled:
 			_music_player.play()
-	else:
-		push_warning("AudioManager: pista musical no encontrada en %s" % BACKGROUND_MUSIC_PATH)
+
+	for key in SFX_PATHS.keys():
+		var path: String = str(SFX_PATHS[key])
+		if ResourceLoader.exists(path):
+			_sfx_streams[key] = load(path)
+
+
+func play_sfx(sfx_name: String) -> void:
+	if not music_enabled:
+		return
+	if not _sfx_streams.has(sfx_name):
+		return
+	var p: AudioStreamPlayer = AudioStreamPlayer.new()
+	p.stream = _sfx_streams[sfx_name]
+	p.volume_db = linear_to_db(maxf(sfx_volume, 0.0001))
+	add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
 
 
 func ensure_music_playing() -> void:
