@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="Script" path="res://scripts/world/interactable.gd" id="3_inter"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/finca_quindio_bg.jpg" id="4_bg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(2400, 120)
@@ -18,27 +19,15 @@ script = ExtResource("1_main")
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
-[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2(0.05, 0)
+[node name="BackdropLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.35, 0)
 
-[node name="Sky" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
-offset_right = 2400.0
+[node name="Art" type="TextureRect" parent="ParallaxBackground/BackdropLayer"]
+offset_right = 1720.0
 offset_bottom = 720.0
-color = Color(0.75, 0.85, 0.88, 1)
-
-[node name="FarMountains" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2(0.2, 0)
-
-[node name="Range" type="Polygon2D" parent="ParallaxBackground/FarMountains"]
-color = Color(0.32, 0.48, 0.45, 1)
-polygon = PackedVector2Array(0, 620, 0, 340, 320, 210, 680, 310, 1080, 180, 1520, 300, 1960, 190, 2400, 320, 2400, 620)
-
-[node name="MidCoffeeHills" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2(0.45, 0)
-
-[node name="Hills" type="Polygon2D" parent="ParallaxBackground/MidCoffeeHills"]
-color = Color(0.21, 0.41, 0.25, 1)
-polygon = PackedVector2Array(0, 620, 0, 440, 420, 360, 860, 450, 1340, 350, 1820, 430, 2400, 370, 2400, 620)
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Environment" type="StaticBody2D" parent="."]
 
@@ -46,13 +35,13 @@ polygon = PackedVector2Array(0, 620, 0, 440, 420, 360, 860, 450, 1340, 350, 1820
 offset_top = 580.0
 offset_right = 2400.0
 offset_bottom = 720.0
-color = Color(0.28, 0.21, 0.14, 1)
+color = Color(0.28, 0.21, 0.14, 0.35)
 
 [node name="GrassTop" type="ColorRect" parent="Environment"]
 offset_top = 570.0
 offset_right = 2400.0
 offset_bottom = 586.0
-color = Color(0.29, 0.52, 0.22, 1)
+color = Color(0.29, 0.52, 0.22, 0.45)
 
 [node name="GroundCollision" type="CollisionShape2D" parent="Environment"]
 position = Vector2(1200, 640)

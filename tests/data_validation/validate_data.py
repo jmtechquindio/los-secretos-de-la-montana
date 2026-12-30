@@ -44,12 +44,13 @@ def validate() -> int:
     zones_path = DATA_DIR / "pcc" / "zones.json"
     departments_path = DATA_DIR / "departments" / "departments.json"
     quindio_path = DATA_DIR / "municipalities" / "quindio_zona_d.json"
+    others_path = DATA_DIR / "municipalities" / "pcc_caldas_risaralda_valle.json"
     species_path = DATA_DIR / "biodiversity" / "quindio_species.json"
     destinations_path = DATA_DIR / "destinations" / "quindio_destinations.json"
     missions_path = DATA_DIR / "missions" / "prototype_missions.json"
     dialogues_path = DATA_DIR / "heritage" / "prototype_dialogues.json"
 
-    for p in (sources_path, overview_path, zones_path, departments_path, quindio_path, species_path, destinations_path, missions_path, dialogues_path):
+    for p in (sources_path, overview_path, zones_path, departments_path, quindio_path, others_path, species_path, destinations_path, missions_path, dialogues_path):
         if not p.exists():
             errors.append(f"Archivo faltante: {p.relative_to(ROOT)}")
     if errors:
@@ -130,12 +131,18 @@ def validate() -> int:
             if zid not in zone_ids:
                 errors.append(f"departments.json ({d.get('id')}): zona inexistente '{zid}'")
 
-    # 5. Municipios Quindío (Zona D)
+    # 5. Municipios Quindío (Zona D) y otros departamentos (Zonas A, B, C, E, F)
     municipalities = load_json(quindio_path).get("municipalities", [])
     for m in municipalities:
         check_record(m, "quindio_zona_d.json")
         if m.get("unesco_zone") not in zone_ids:
             errors.append(f"quindio_zona_d.json ({m.get('id')}): zona inexistente '{m.get('unesco_zone')}'")
+
+    other_municipalities = load_json(others_path).get("municipalities", [])
+    for m2 in other_municipalities:
+        check_record(m2, "pcc_caldas_risaralda_valle.json")
+        if m2.get("unesco_zone") not in zone_ids:
+            errors.append(f"pcc_caldas_risaralda_valle.json ({m2.get('id')}): zona inexistente '{m2.get('unesco_zone')}'")
 
     # 5b. Biodiversidad y destinos Quindío
     species = load_json(species_path).get("species", [])
@@ -172,7 +179,7 @@ def validate() -> int:
     print("=== VALIDACIÓN INTEGRAL — LOS SECRETOS DE LA MONTAÑA ===")
     print(f"Fuentes registradas: {len(source_ids)}")
     print(f"Registros auditados: {len(seen_ids)}")
-    print(f"Departamentos: {len(departments)} | Municipios Quindío (Zona D): {len(municipalities)}")
+    print(f"Departamentos: {len(departments)} | Municipios cargados: {len(municipalities) + len(other_municipalities)}")
     print(f"Especies: {len(species)} | Destinos turísticos: {len(destinations)}")
     print(f"Misiones: {len(missions)} | Diálogos NPC: {len(dialogues)}")
     print(f"Referencias res:// verificadas: {checked_refs}")

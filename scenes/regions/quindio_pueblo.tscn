@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="Script" path="res://scripts/world/interactable.gd" id="3_inter"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/salento_pueblo_bg.jpg" id="4_bg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(2400, 120)
@@ -19,51 +20,15 @@ region_display_name = "Pueblo Cafetero (Salento, Quindío — Zona D)"
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
-[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2(0.05, 0)
+[node name="BackdropLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.35, 0)
 
-[node name="Sky" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
-offset_right = 2400.0
+[node name="Art" type="TextureRect" parent="ParallaxBackground/BackdropLayer"]
+offset_right = 1720.0
 offset_bottom = 720.0
-color = Color(0.84, 0.89, 0.92, 1)
-
-[node name="FarMountains" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2(0.2, 0)
-
-[node name="Range" type="Polygon2D" parent="ParallaxBackground/FarMountains"]
-color = Color(0.36, 0.50, 0.46, 1)
-polygon = PackedVector2Array(0, 620, 0, 320, 380, 220, 820, 300, 1280, 190, 1780, 280, 2400, 230, 2400, 620)
-
-[node name="VillageSilhouettes" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2(0.55, 0)
-
-[node name="HouseA" type="ColorRect" parent="ParallaxBackground/VillageSilhouettes"]
-offset_left = 260.0
-offset_top = 410.0
-offset_right = 460.0
-offset_bottom = 580.0
-color = Color(0.92, 0.88, 0.78, 1)
-
-[node name="HouseB" type="ColorRect" parent="ParallaxBackground/VillageSilhouettes"]
-offset_left = 500.0
-offset_top = 380.0
-offset_right = 760.0
-offset_bottom = 580.0
-color = Color(0.86, 0.72, 0.56, 1)
-
-[node name="HouseC" type="ColorRect" parent="ParallaxBackground/VillageSilhouettes"]
-offset_left = 820.0
-offset_top = 420.0
-offset_right = 1040.0
-offset_bottom = 580.0
-color = Color(0.76, 0.84, 0.80, 1)
-
-[node name="BalconyAccent" type="ColorRect" parent="ParallaxBackground/VillageSilhouettes"]
-offset_left = 500.0
-offset_top = 450.0
-offset_right = 760.0
-offset_bottom = 474.0
-color = Color(0.16, 0.44, 0.34, 1)
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Environment" type="StaticBody2D" parent="."]
 
@@ -71,13 +36,13 @@ color = Color(0.16, 0.44, 0.34, 1)
 offset_top = 580.0
 offset_right = 2400.0
 offset_bottom = 720.0
-color = Color(0.36, 0.34, 0.32, 1)
+color = Color(0.36, 0.34, 0.32, 0.30)
 
 [node name="StreetTop" type="ColorRect" parent="Environment"]
 offset_top = 570.0
 offset_right = 2400.0
 offset_bottom = 586.0
-color = Color(0.54, 0.50, 0.46, 1)
+color = Color(0.54, 0.50, 0.46, 0.40)
 
 [node name="GroundCollision" type="CollisionShape2D" parent="Environment"]
 position = Vector2(1200, 640)

@@ -2,6 +2,15 @@
 
 Todos los cambios relevantes de **Los Secretos de la Montaña** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.6.0] - 2026-12-29 — Arte 2D ilustrado + Expansión municipal (Caldas, Risaralda, Valle)
+
+### Agregado
+- 3 ilustraciones 2D digitales en estilo acuarela/gouache integradas en `assets/backgrounds/`:
+  - `finca_quindio_bg.jpg` (menú principal y finca cafetera de montaña).
+  - `salento_pueblo_bg.jpg` (pueblo cafetero inspirado en Salento).
+  - `cocora_bosque_bg.jpg` (bosque de niebla y palma de cera inspirado en Valle de Cocora).
+- `data/municipalities/pcc_caldas_risaralda_valle.json`: 10 municipios verificados de Caldas, Risaralda y Valle del Cauca cubriendo las zonas A, B, C, E y F del PCC (UNESCO ID 1121), cargados automáticamente en `KnowledgeManager`.
+
 ## [0.5.0] - 2026-12-29 — Menú principal, Mapa Territorial y Fuentes
 
 ### Agregado

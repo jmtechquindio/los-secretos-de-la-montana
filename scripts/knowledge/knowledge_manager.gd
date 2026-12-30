@@ -8,6 +8,7 @@ const OVERVIEW_PATH: String = "res://data/pcc/overview.json"
 const ZONES_PATH: String = "res://data/pcc/zones.json"
 const DEPARTMENTS_PATH: String = "res://data/departments/departments.json"
 const QUINDIO_MUNICIPALITIES_PATH: String = "res://data/municipalities/quindio_zona_d.json"
+const OTHER_MUNICIPALITIES_PATH: String = "res://data/municipalities/pcc_caldas_risaralda_valle.json"
 const QUINDIO_SPECIES_PATH: String = "res://data/biodiversity/quindio_species.json"
 const QUINDIO_DESTINATIONS_PATH: String = "res://data/destinations/quindio_destinations.json"
 
@@ -43,6 +44,10 @@ func load_local_database() -> void:
 	for m in _load_json(QUINDIO_MUNICIPALITIES_PATH).get("municipalities", []):
 		if m is Dictionary and m.has("id"):
 			records_by_id[str(m["id"])] = m
+
+	for m2 in _load_json(OTHER_MUNICIPALITIES_PATH).get("municipalities", []):
+		if m2 is Dictionary and m2.has("id"):
+			records_by_id[str(m2["id"])] = m2
 
 	for s in _load_json(QUINDIO_SPECIES_PATH).get("species", []):
 		if s is Dictionary and s.has("id"):
