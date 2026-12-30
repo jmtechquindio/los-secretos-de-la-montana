@@ -133,8 +133,8 @@ func _check_block_bumps() -> void:
 		var bx: float = float(entry["base_x"])
 		var by: float = float(entry["base_y"])
 		var block_bottom: float = by + 26.0
-		if absf(_player.global_position.x - bx) <= 46.0:
-			if head_y <= block_bottom + 14.0 and head_y >= by - 12.0 and _player.velocity.y <= 90.0:
+		if absf(_player.global_position.x - bx) <= 56.0:
+			if head_y <= block_bottom + 18.0 and head_y >= by - 14.0 and _player.velocity.y <= 110.0:
 				_hit_block(entry)
 
 
@@ -412,7 +412,7 @@ func _create_cherry(x: float, y: float) -> void:
 		if body is PlayerController and not entry["collected"]:
 			entry["collected"] = true
 			area.visible = false
-			area.monitoring = false
+			area.set_deferred("monitoring", false)
 			cherries_collected += 1
 			score += 100
 			AudioManager.play_sfx("coin")
@@ -461,7 +461,7 @@ func _create_enemy(x: float, y: float, min_x: float, max_x: float, speed: float,
 		if body.has_super_cafe() or (body.velocity.y > 40.0 and body.global_position.y < area.global_position.y - 6.0):
 			entry["defeated"] = true
 			area.visible = false
-			area.monitoring = false
+			area.set_deferred("monitoring", false)
 			if not body.has_super_cafe():
 				body.bounce()
 			score += 200
