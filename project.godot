@@ -13,7 +13,7 @@ config_version=5
 config/name="Los Secretos de la Montaña"
 config/description="Videojuego de aventura narrativa 2D, patrimonio cultural cafetero y turismo regenerativo inspirado en el Paisaje Cultural Cafetero de Colombia (UNESCO ID 1121)."
 run/main_scene="res://scenes/main/main_menu.tscn"
-config/features=PackedStringArray("4.8", "Forward Plus")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [autoload]
 
@@ -75,3 +75,9 @@ quick_load={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194340,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)]
 }
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.web="gl_compatibility"
