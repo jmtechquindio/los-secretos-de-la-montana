@@ -21,6 +21,7 @@ var guide_panel: PanelContainer
 var guide_title_label: Label
 var guide_text_label: Label
 var guide_hint_btn: Button
+var music_btn: Button
 var guide_visible: bool = true
 var _guide_timer: float = 0.0
 
@@ -63,10 +64,15 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_H:
-		if not DialogueManager.is_active:
-			_show_overlay("Guía de Campo — Cómo jugar", _build_help_text())
-		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		AudioManager.ensure_music_playing()
+		if event.keycode == KEY_H:
+			if not DialogueManager.is_active:
+				_show_overlay("Guía de Campo — Cómo jugar", _build_help_text())
+			return
+		elif event.keycode == KEY_N:
+			_toggle_music_ui()
+			return
 	if event.is_action_pressed("toggle_journal") and not DialogueManager.is_active:
 		_show_overlay("Pasaporte del Explorador y Misiones", _build_journal_text())
 	elif event.is_action_pressed("toggle_map") and not DialogueManager.is_active:
@@ -214,14 +220,20 @@ func _build_field_guide() -> void:
 	guide_title_label.add_theme_color_override("font_color", Color(0.95, 0.86, 0.58, 1.0))
 
 	guide_hint_btn = Button.new()
-	guide_hint_btn.text = "? Ayuda [H]"
+	guide_hint_btn.text = "? [H]"
 	guide_hint_btn.focus_mode = Control.FOCUS_NONE
 	guide_hint_btn.pressed.connect(func() -> void:
 		if not DialogueManager.is_active:
 			_show_overlay("Guía de Campo — Cómo jugar", _build_help_text())
 	)
 
+	music_btn = Button.new()
+	music_btn.text = "♪ ON" if AudioManager.music_enabled else "♪ OFF"
+	music_btn.focus_mode = Control.FOCUS_NONE
+	music_btn.pressed.connect(_toggle_music_ui)
+
 	header.add_child(guide_title_label)
+	header.add_child(music_btn)
 	header.add_child(guide_hint_btn)
 
 	guide_text_label = Label.new()
@@ -315,6 +327,13 @@ func _format_direction_hint(node: Interactable) -> String:
 	return "← Camina a la izquierda hacia %s." % node.display_name
 
 
+func _toggle_music_ui() -> void:
+	var enabled: bool = AudioManager.toggle_music()
+	if music_btn != null:
+		music_btn.text = "♪ ON" if enabled else "♪ OFF"
+	_flash_status("Música regional: %s (pulsa [N] para alternar)" % ("activada" if enabled else "silenciada"))
+
+
 func _build_help_text() -> String:
 	return (
 		"¡Bienvenido, Explorador! Tu Guía de Campo siempre te indica el siguiente paso y en qué dirección caminar.\n\n"
@@ -324,6 +343,7 @@ func _build_help_text() -> String:
 		+ "• Espacio: saltar.\n"
 		+ "• E: conversar, leer señales, registrar fotografías o viajar por portales.\n"
 		+ "• H: abrir esta ayuda.\n"
+		+ "• N: activar o silenciar la música andina.\n"
 		+ "• J: ver tus misiones y sellos del Pasaporte del Explorador.\n"
 		+ "• M: consultar el Mapa Territorial del PCC (UNESCO ID 1121).\n"
 		+ "• F5 / F9: guardar y cargar tu partida localmente.\n\n"

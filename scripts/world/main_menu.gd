@@ -19,9 +19,11 @@ func _ready() -> void:
 	continue_btn.disabled = not FileAccess.file_exists(SaveManager.DEFAULT_SAVE_PATH)
 
 	new_game_btn.pressed.connect(func() -> void:
+		AudioManager.ensure_music_playing()
 		SceneManager.change_scene(START_SCENE)
 	)
 	continue_btn.pressed.connect(func() -> void:
+		AudioManager.ensure_music_playing()
 		SaveManager.load_game()
 		SceneManager.change_scene(START_SCENE)
 	)

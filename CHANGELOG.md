@@ -2,6 +2,13 @@
 
 Todos los cambios relevantes de **Los Secretos de la Montaña** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.9.0] - 2026-12-29 — Música regional andina original (pasillo 3/4)
+
+### Agregado
+- `assets/audio/musica_montana_cafetera.wav` (26.7s loop continuo, síntesis Karplus-Strong de guitarra/tiple + flauta andina suave + brisa de montaña).
+- Reproducción continua entre escenas desde `AudioManager` (`scripts/audio/audio_manager.gd`) con inicio seguro en navegador.
+- Botón `♪ ON/OFF` en la Guía de Campo y atajo `[N]` para activar o silenciar la música.
+
 ## [0.8.0] - 2026-12-29 — Asistente Guía de Campo en tiempo real
 
 ### Agregado
