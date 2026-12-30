@@ -15,12 +15,21 @@ extends Node2D
 @onready var overlay_body: RichTextLabel = $HUD/OverlayPanel/VBox/OverlayBody
 @onready var close_overlay_btn: Button = $HUD/OverlayPanel/VBox/CloseBtn
 @onready var interactables_root: Node = $Interactables
+@onready var hud_layer: CanvasLayer = $HUD
+
+var guide_panel: PanelContainer
+var guide_title_label: Label
+var guide_text_label: Label
+var guide_hint_btn: Button
+var guide_visible: bool = true
+var _guide_timer: float = 0.0
 
 
 func _ready() -> void:
 	dialogue_panel.visible = false
 	overlay_panel.visible = false
 	WorldManager.set_region(region_display_name)
+	_build_field_guide()
 
 	player.nearby_interactable_changed.connect(_on_prompt_changed)
 	for child in interactables_root.get_children():
@@ -42,10 +51,22 @@ func _ready() -> void:
 		player.movement_locked = false
 	)
 
-	_flash_status("%s  |  A/D mover · Espacio saltar · E interactuar · J diario · M mapa PCC · F5/F9 guardar" % region_display_name)
+	_update_field_guide()
+	_flash_status("%s  |  A/D mover · Espacio saltar · E interactuar · H guía · J diario · M mapa PCC · F5/F9 guardar" % region_display_name)
+
+
+func _process(delta: float) -> void:
+	_guide_timer += delta
+	if _guide_timer >= 0.15:
+		_guide_timer = 0.0
+		_update_field_guide()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_H:
+		if not DialogueManager.is_active:
+			_show_overlay("Guía de Campo — Cómo jugar", _build_help_text())
+		return
 	if event.is_action_pressed("toggle_journal") and not DialogueManager.is_active:
 		_show_overlay("Pasaporte del Explorador y Misiones", _build_journal_text())
 	elif event.is_action_pressed("toggle_map") and not DialogueManager.is_active:
@@ -161,3 +182,154 @@ func _build_journal_text() -> String:
 
 func _flash_status(msg: String) -> void:
 	status_label.text = msg
+
+
+func _build_field_guide() -> void:
+	guide_panel = PanelContainer.new()
+	guide_panel.anchor_left = 1.0
+	guide_panel.anchor_right = 1.0
+	guide_panel.offset_left = -380.0
+	guide_panel.offset_right = -16.0
+	guide_panel.offset_top = 56.0
+	guide_panel.offset_bottom = 178.0
+
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = Color(0.09, 0.19, 0.15, 0.88)
+	style.border_color = Color(0.84, 0.72, 0.44, 0.9)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	style.content_margin_left = 12
+	style.content_margin_right = 12
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
+	guide_panel.add_theme_stylebox_override("panel", style)
+
+	var vbox: VBoxContainer = VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 6)
+
+	var header: HBoxContainer = HBoxContainer.new()
+	guide_title_label = Label.new()
+	guide_title_label.text = "🧭 Guía de Campo"
+	guide_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	guide_title_label.add_theme_color_override("font_color", Color(0.95, 0.86, 0.58, 1.0))
+
+	guide_hint_btn = Button.new()
+	guide_hint_btn.text = "? Ayuda [H]"
+	guide_hint_btn.focus_mode = Control.FOCUS_NONE
+	guide_hint_btn.pressed.connect(func() -> void:
+		if not DialogueManager.is_active:
+			_show_overlay("Guía de Campo — Cómo jugar", _build_help_text())
+	)
+
+	header.add_child(guide_title_label)
+	header.add_child(guide_hint_btn)
+
+	guide_text_label = Label.new()
+	guide_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	guide_text_label.add_theme_color_override("font_color", Color(0.96, 0.97, 0.94, 1.0))
+	guide_text_label.text = "Cargando recomendación..."
+
+	vbox.add_child(header)
+	vbox.add_child(guide_text_label)
+	guide_panel.add_child(vbox)
+	hud_layer.add_child(guide_panel)
+
+	# Mejora de legibilidad en etiquetas de HUD sobre fondos ilustrados
+	status_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+	status_label.add_theme_color_override("font_outline_color", Color(0.05, 0.1, 0.08, 0.9))
+	status_label.add_theme_constant_override("outline_size", 4)
+	prompt_label.add_theme_color_override("font_color", Color(1.0, 0.93, 0.62, 1.0))
+	prompt_label.add_theme_color_override("font_outline_color", Color(0.05, 0.1, 0.08, 0.95))
+	prompt_label.add_theme_constant_override("outline_size", 5)
+
+
+func _update_field_guide() -> void:
+	if guide_text_label == null:
+		return
+
+	# 1. Buscar objetivo pendiente cuyo target esté presente en esta escena
+	for quest_id in QuestManager.quests.keys():
+		if QuestManager.completed_quests.has(quest_id):
+			continue
+		var quest: Dictionary = QuestManager.quests[quest_id]
+		var done_list: Array = QuestManager.completed_objectives.get(quest_id, [])
+		for obj in quest.get("objectives", []):
+			var oid: String = str(obj.get("id", ""))
+			if done_list.has(oid):
+				continue
+			var target_id: String = str(obj.get("target_id", ""))
+			var node: Interactable = _find_interactable(target_id)
+			if node != null:
+				guide_text_label.text = "%s\n%s" % [
+					str(obj.get("description", "")),
+					_format_direction_hint(node)
+				]
+				return
+
+	# 2. Si no hay objetivos pendientes aquí, sugerir el siguiente escenario con el portal de la derecha
+	var next_portal: Interactable = _find_forward_portal()
+	if next_portal != null:
+		guide_text_label.text = "¡Completaste lo de esta zona!\n%s" % _format_direction_hint(next_portal)
+		return
+
+	# 3. Todo completado en la aventura inicial
+	var any_pending: bool = QuestManager.completed_quests.size() < QuestManager.quests.size()
+	if any_pending:
+		var back_portal: Interactable = _find_any_portal()
+		if back_portal != null:
+			guide_text_label.text = "Aún hay misiones por completar en otra zona.\n%s" % _format_direction_hint(back_portal)
+			return
+
+	guide_text_label.text = "¡Excelente recorrido! Completaste las 3 misiones de Quindío.\nRevisa tu Pasaporte [J] o el Mapa PCC [M]."
+
+
+func _find_interactable(target_id: String) -> Interactable:
+	for child in interactables_root.get_children():
+		if child is Interactable and child.interactable_id == target_id:
+			return child
+	return null
+
+
+func _find_forward_portal() -> Interactable:
+	var best: Interactable = null
+	for child in interactables_root.get_children():
+		if child is Interactable and child.interaction_type == "portal":
+			if child.global_position.x > 1000.0:
+				best = child
+	return best
+
+
+func _find_any_portal() -> Interactable:
+	for child in interactables_root.get_children():
+		if child is Interactable and child.interaction_type == "portal":
+			return child
+	return null
+
+
+func _format_direction_hint(node: Interactable) -> String:
+	var dx: float = node.global_position.x - player.global_position.x
+	if absf(dx) <= 75.0:
+		return "▶ ¡Estás aquí! Pulsa [E] (%s)." % node.action_verb
+	if dx > 0.0:
+		return "→ Camina a la derecha hacia %s." % node.display_name
+	return "← Camina a la izquierda hacia %s." % node.display_name
+
+
+func _build_help_text() -> String:
+	return (
+		"¡Bienvenido, Explorador! Tu Guía de Campo siempre te indica el siguiente paso y en qué dirección caminar.\n\n"
+		+ "=== CONTROLES ===\n"
+		+ "• A / D (o flechas ← →): caminar.\n"
+		+ "• Shift + A/D: correr.\n"
+		+ "• Espacio: saltar.\n"
+		+ "• E: conversar, leer señales, registrar fotografías o viajar por portales.\n"
+		+ "• H: abrir esta ayuda.\n"
+		+ "• J: ver tus misiones y sellos del Pasaporte del Explorador.\n"
+		+ "• M: consultar el Mapa Territorial del PCC (UNESCO ID 1121).\n"
+		+ "• F5 / F9: guardar y cargar tu partida localmente.\n\n"
+		+ "=== RECORRIDO SUGERIDO (QUINDÍO — ZONA D) ===\n"
+		+ "1. Finca Cafetera → conversa con Doña Elena, lee la placa del PCC y fotografía el guadual.\n"
+		+ "2. Pueblo Cafetero (Salento) → conversa con Don Mateo, consulta la ficha turística y fotografía el balcón.\n"
+		+ "3. Bosque de Niebla (Valle de Cocora) → conversa con Camila, lee la Ley 61 de 1985 y registra la palma de cera y el loro orejiamarillo.\n\n"
+		+ "Recuerda: nunca extraigas plantas ni molestes a la fauna. Aquí aprendemos observando con respeto."
+	)

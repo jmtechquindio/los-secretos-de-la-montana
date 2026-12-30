@@ -2,6 +2,15 @@
 
 Todos los cambios relevantes de **Los Secretos de la Montaña** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [0.8.0] - 2026-12-29 — Asistente Guía de Campo en tiempo real
+
+### Agregado
+- Panel dinámico **Guía de Campo** (`scripts/world/main.gd`) en todas las escenas jugables:
+  - Detecta el objetivo pendiente de la misión en la zona actual y muestra dirección exacta (`←` / `→` / `▶ Pulsa [E]`).
+  - Cuando termina una zona, indica el portal hacia el siguiente escenario.
+  - Incluye botón **`? Ayuda [H]`** con controles, recorrido sugerido y pautas de turismo responsable.
+- Contorno y contraste mejorados en `StatusLabel` y `PromptLabel` para mayor legibilidad sobre los fondos ilustrados.
+
 ## [0.7.0] - 2026-12-29 — Sprites ilustrados de personajes
 
 ### Agregado
