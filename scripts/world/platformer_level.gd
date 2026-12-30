@@ -13,6 +13,16 @@ extends Node2D
 const LEVEL_WIDTH: float = 3600.0
 const GROUND_Y: float = 590.0
 const MAX_LIVES: int = 3
+const ANIMAL_TEXTURES: Dictionary = {
+	"armadillo": "res://assets/characters/armadillo.png",
+	"cusumbo": "res://assets/characters/cusumbo.png",
+	"rana": "res://assets/characters/rana_andina.png"
+}
+const ANIMAL_LABELS: Dictionary = {
+	"armadillo": "el armadillo",
+	"cusumbo": "el cusumbo",
+	"rana": "la rana andina"
+}
 
 var score: int = 0
 var cherries_collected: int = 0
@@ -50,7 +60,7 @@ func _ready() -> void:
 	_build_player()
 	_build_hud()
 	_update_hud()
-	_show_toast("¡Salta sobre las brocas, golpea los bloques [?] desde abajo y llega a la meta!")
+	_show_toast("¡Arriero! Salta sobre armadillos, cusumbos y ranas, golpea bloques [?] y llega a la bandera.")
 
 
 func _process(delta: float) -> void:
@@ -74,12 +84,13 @@ func _process(delta: float) -> void:
 			var bn: Node2D = b["node"]
 			bn.position.y = float(b["base_y"]) - sin(float(b["bump"]) * PI) * 14.0
 
-	# Mover brocas patrullando plataformas
+	# Mover animales del Eje Cafetero patrullando
 	if not level_finished:
 		for e in _enemies:
 			if e["defeated"]:
 				continue
 			var en: Node2D = e["node"]
+			var spr: Sprite2D = e.get("sprite", null)
 			en.position.x += float(e["dir"]) * float(e["speed"]) * delta
 			if en.position.x <= float(e["min_x"]):
 				en.position.x = float(e["min_x"])
@@ -87,8 +98,12 @@ func _process(delta: float) -> void:
 			elif en.position.x >= float(e["max_x"]):
 				en.position.x = float(e["max_x"])
 				e["dir"] = -1.0
-			# Pequeño salto/bob visual
-			en.position.y = float(e["base_y"]) - absf(sin(_anim_time * 8.0 + float(e["phase"]))) * 4.0
+			if spr != null:
+				# Los sprites originales miran a la izquierda
+				spr.flip_h = float(e["dir"]) > 0.0
+			var hop_h: float = 28.0 if str(e["kind"]) == "rana" else 5.0
+			var hop_spd: float = 5.2 if str(e["kind"]) == "rana" else 8.5
+			en.position.y = float(e["base_y"]) - absf(sin(_anim_time * hop_spd + float(e["phase"]))) * hop_h
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -137,6 +152,13 @@ func _build_level_geometry() -> void:
 	for plat in data["platforms"]:
 		_create_solid(float(plat[0]), float(plat[1]), float(plat[2]), 26.0, Color(0.56, 0.36, 0.16, 1.0), Color(0.76, 0.56, 0.24, 1.0))
 
+	# Tuberías de guadua estilo Super Mario Bros
+	for pipe in data.get("pipes", []):
+		_create_guadua_pipe(float(pipe[0]), float(pipe[1]))
+
+	# Escalera clásica antes de la bandera de meta
+	_create_staircase(float(data["goal_x"]) - 310.0)
+
 	# Bloques [?] de Saber Cafetero
 	for blk in data["blocks"]:
 		_create_question_block(float(blk[0]), float(blk[1]), str(blk[2]))
@@ -146,12 +168,44 @@ func _build_level_geometry() -> void:
 		_create_cherry(float(ch[0]), float(ch[1]))
 	total_cherries = _cherries.size()
 
-	# Escarabajos broca patrullando
+	# Animales del Eje Cafetero patrullando
 	for en in data["enemies"]:
-		_create_enemy(float(en[0]), float(en[1]), float(en[2]), float(en[3]), float(en[4]))
+		var kind: String = str(en[5]) if en.size() > 5 else "armadillo"
+		_create_enemy(float(en[0]), float(en[1]), float(en[2]), float(en[3]), float(en[4]), kind)
 
 	# Bandera de meta del Eje Cafetero
 	_create_goal(float(data["goal_x"]))
+
+
+func _create_guadua_pipe(x: float, height: float) -> void:
+	var w: float = 78.0
+	var y: float = GROUND_Y - height
+	_create_solid(x, y, w, height, Color(0.18, 0.52, 0.24, 1.0), Color(0.32, 0.72, 0.34, 1.0))
+	# Anillo superior tipo tubería Mario + nudos de guadua
+	var lip: ColorRect = ColorRect.new()
+	lip.offset_left = x - 8.0
+	lip.offset_right = x + w + 8.0
+	lip.offset_top = y
+	lip.offset_bottom = y + 22.0
+	lip.color = Color(0.24, 0.66, 0.28, 1.0)
+	add_child(lip)
+	var border: ReferenceRect = ReferenceRect.new()
+	border.offset_left = x - 8.0
+	border.offset_right = x + w + 8.0
+	border.offset_top = y
+	border.offset_bottom = y + 22.0
+	border.border_color = Color(0.10, 0.28, 0.12, 1.0)
+	border.border_width = 3.0
+	border.editor_only = false
+	add_child(border)
+
+
+func _create_staircase(start_x: float) -> void:
+	var step_w: float = 48.0
+	var step_h: float = 42.0
+	for i in 4:
+		var h: float = step_h * float(i + 1)
+		_create_solid(start_x + step_w * float(i), GROUND_Y - h, step_w, h, Color(0.58, 0.38, 0.18, 1.0), Color(0.78, 0.58, 0.26, 1.0))
 
 
 func _create_solid(x: float, y: float, w: float, h: float, body_col: Color, top_col: Color) -> StaticBody2D:
@@ -315,37 +369,29 @@ func _create_cherry(x: float, y: float) -> void:
 	add_child(area)
 
 
-func _create_enemy(x: float, y: float, min_x: float, max_x: float, speed: float) -> void:
+func _create_enemy(x: float, y: float, min_x: float, max_x: float, speed: float, kind: String = "armadillo") -> void:
 	var area: Area2D = Area2D.new()
 	area.position = Vector2(x, y)
 	var col: CollisionShape2D = CollisionShape2D.new()
 	var sh: RectangleShape2D = RectangleShape2D.new()
-	sh.size = Vector2(46.0, 38.0)
+	sh.size = Vector2(62.0, 50.0)
 	col.shape = sh
-	col.position = Vector2(0, -19.0)
+	col.position = Vector2(0, -25.0)
 	area.add_child(col)
 
-	# Escarabajo Broca (plaga cafetera) estilizado
-	var shell: Polygon2D = Polygon2D.new()
-	shell.color = Color(0.22, 0.14, 0.12, 1.0)
-	shell.polygon = PackedVector2Array([
-		Vector2(-24, -10), Vector2(-20, -32), Vector2(0, -38),
-		Vector2(20, -32), Vector2(24, -10), Vector2(18, -2), Vector2(-18, -2)
-	])
-	area.add_child(shell)
-
-	var eye_l: ColorRect = ColorRect.new()
-	eye_l.offset_left = -13; eye_l.offset_right = -5; eye_l.offset_top = -24; eye_l.offset_bottom = -16
-	eye_l.color = Color(1.0, 0.85, 0.25, 1.0)
-	area.add_child(eye_l)
-
-	var eye_r: ColorRect = ColorRect.new()
-	eye_r.offset_left = 5; eye_r.offset_right = 13; eye_r.offset_top = -24; eye_r.offset_bottom = -16
-	eye_r.color = Color(1.0, 0.85, 0.25, 1.0)
-	area.add_child(eye_r)
+	var tex_path: String = str(ANIMAL_TEXTURES.get(kind, ANIMAL_TEXTURES["armadillo"]))
+	var spr: Sprite2D = Sprite2D.new()
+	if ResourceLoader.exists(tex_path):
+		spr.texture = load(tex_path)
+	var s_scale: float = 0.52 if kind == "armadillo" else (0.50 if kind == "cusumbo" else 0.48)
+	spr.scale = Vector2(s_scale, s_scale)
+	spr.offset = Vector2(0, -58)
+	area.add_child(spr)
 
 	var entry: Dictionary = {
 		"node": area,
+		"sprite": spr,
+		"kind": kind,
 		"base_y": y,
 		"min_x": min_x,
 		"max_x": max_x,
@@ -358,7 +404,8 @@ func _create_enemy(x: float, y: float, min_x: float, max_x: float, speed: float)
 	area.body_entered.connect(func(body: Node) -> void:
 		if not (body is PlayerController) or entry["defeated"] or level_finished:
 			return
-		# Si el jugador cae desde arriba -> ¡Pisotón estilo Mario!
+		var label_name: String = str(ANIMAL_LABELS.get(kind, "el animal"))
+		# Si el arriero cae desde arriba -> ¡Rebote estilo Mario (lo esquivas sin lastimarlo)!
 		if body.velocity.y > 40.0 and body.global_position.y < area.global_position.y - 6.0:
 			entry["defeated"] = true
 			area.visible = false
@@ -367,9 +414,9 @@ func _create_enemy(x: float, y: float, min_x: float, max_x: float, speed: float)
 			score += 200
 			AudioManager.play_sfx("stomp")
 			_update_hud()
-			_show_toast("¡Bien! +200 puntos (broca despejada)")
+			_show_toast("¡Genial! +200 puntos (esquivaste a %s)" % label_name, 2.4)
 		elif not body.is_invulnerable():
-			_damage_player(area.global_position.x)
+			_damage_player(area.global_position.x, label_name)
 	)
 	add_child(area)
 
@@ -589,14 +636,14 @@ func _toggle_music() -> void:
 		_music_btn.text = "Musica ON" if enabled else "Musica OFF"
 
 
-func _damage_player(from_x: float) -> void:
+func _damage_player(from_x: float, animal_name: String = "el animal") -> void:
 	lives -= 1
 	_update_hud()
 	if lives <= 0:
 		_game_over()
 	else:
 		_player.hurt_knockback(from_x)
-		_show_toast("¡Cuidado con la broca! Te quedan %d vidas." % lives, 2.5)
+		_show_toast("¡Te sorprendió %s! Te quedan %d vidas." % [animal_name, lives], 2.5)
 
 
 func _on_player_fell() -> void:
@@ -647,86 +694,88 @@ func _get_level_data(idx: int) -> Dictionary:
 		2:
 			return {
 				"ground_segments": [[0, 960], [1110, 1940], [2100, 2860], [3020, 3600]],
+				"pipes": [[340, 82], [1180, 110], [2200, 96]],
 				"platforms": [
-					[420, 460, 220], [740, 380, 190], [1220, 450, 240],
-					[1560, 355, 220], [1920, 470, 160], [2280, 440, 220],
+					[470, 455, 220], [740, 375, 190], [1300, 445, 240],
+					[1590, 355, 220], [1920, 470, 160], [2340, 440, 220],
 					[2640, 350, 220], [2900, 465, 130]
 				],
 				"blocks": [
-					[520, 340, "Salento conserva arquitectura tradicional en bahareque y guadua."],
-					[1340, 320, "El PCC comprende 47 municipios principales y 4 de amortiguamiento."],
-					[2390, 310, "En Filandia destaca la cestería artesanal en bejuco."]
+					[560, 335, "Salento conserva arquitectura tradicional en bahareque y guadua."],
+					[1410, 315, "El PCC comprende 47 municipios principales y 4 de amortiguamiento."],
+					[2450, 310, "En Filandia destaca la cestería artesanal en bejuco."]
 				],
 				"cherries": [
-					[460, 410], [520, 410], [580, 410],
-					[780, 330], [840, 330], [1035, 450],
-					[1270, 400], [1340, 400], [1410, 400],
-					[1620, 305], [1690, 305], [2020, 410],
-					[2330, 390], [2400, 390], [2690, 300],
-					[2760, 300], [2960, 410], [3180, 520], [3260, 520]
+					[500, 405], [560, 405], [620, 405],
+					[780, 325], [840, 325], [1035, 450],
+					[1350, 395], [1420, 395], [1490, 395],
+					[1650, 305], [1720, 305], [2020, 410],
+					[2390, 390], [2460, 390], [2690, 300],
+					[2760, 300], [2960, 410]
 				],
 				"enemies": [
-					[720, GROUND_Y, 540, 910, 95],
-					[1480, GROUND_Y, 1160, 1880, 115],
-					[2420, GROUND_Y, 2150, 2810, 125],
-					[3180, GROUND_Y, 3050, 3360, 100]
+					[720, GROUND_Y, 540, 910, 95, "armadillo"],
+					[1480, GROUND_Y, 1290, 1880, 120, "cusumbo"],
+					[2480, GROUND_Y, 2310, 2810, 110, "rana"],
+					[3090, GROUND_Y, 3025, 3105, 80, "cusumbo"]
 				],
-				"goal_x": 3430
+				"goal_x": 3450
 			}
 		3:
 			return {
 				"ground_segments": [[0, 820], [980, 1680], [1840, 2560], [2720, 3600]],
+				"pipes": [[280, 90], [1050, 112], [1900, 98]],
 				"platforms": [
-					[340, 455, 200], [640, 355, 180], [860, 470, 120],
-					[1140, 430, 220], [1440, 330, 200], [1720, 450, 120],
-					[1980, 440, 220], [2300, 340, 220], [2600, 450, 120],
-					[2880, 430, 220]
+					[400, 455, 200], [640, 355, 180], [860, 470, 120],
+					[1190, 430, 220], [1440, 330, 200], [1720, 450, 120],
+					[2040, 440, 220], [2300, 340, 220], [2600, 450, 120],
+					[2860, 430, 180]
 				],
 				"blocks": [
-					[440, 325, "La palma de cera (Ceroxylon quindiuense) es el Árbol Nacional (Ley 61 de 1985)."],
-					[1250, 295, "La tala de la palma de cera está prohibida por ley en Colombia."],
+					[490, 325, "La palma de cera (Ceroxylon quindiuense) es el Árbol Nacional (Ley 61 de 1985)."],
+					[1290, 295, "La tala de la palma de cera está prohibida por ley en Colombia."],
 					[2410, 210, "El loro orejiamarillo depende de los bosques de niebla y palmares."]
 				],
 				"cherries": [
-					[390, 405], [440, 405], [490, 405],
+					[440, 405], [490, 405], [540, 405],
 					[690, 305], [760, 305], [910, 415],
-					[1190, 380], [1250, 380], [1310, 380],
+					[1240, 380], [1300, 380], [1360, 380],
 					[1490, 280], [1560, 280], [1780, 395],
-					[2040, 390], [2110, 390], [2350, 290],
-					[2420, 290], [2660, 395], [2940, 380], [3010, 380], [3220, 520]
+					[2090, 390], [2160, 390], [2350, 290],
+					[2420, 290], [2660, 395], [2920, 380], [2980, 380]
 				],
 				"enemies": [
-					[640, GROUND_Y, 440, 790, 110],
-					[1320, GROUND_Y, 1020, 1640, 125],
-					[2180, GROUND_Y, 1880, 2520, 135],
-					[3100, GROUND_Y, 2760, 3360, 140]
+					[640, GROUND_Y, 440, 790, 105, "rana"],
+					[1380, GROUND_Y, 1170, 1640, 125, "cusumbo"],
+					[2240, GROUND_Y, 2010, 2520, 115, "armadillo"],
+					[2920, GROUND_Y, 2760, 3080, 115, "rana"]
 				],
-				"goal_x": 3430
+				"goal_x": 3450
 			}
 		_:
 			return {
 				"ground_segments": [[0, 1050], [1190, 2080], [2230, 3600]],
+				"pipes": [[380, 86], [1260, 108], [2300, 96]],
 				"platforms": [
-					[460, 465, 220], [780, 390, 180], [1310, 455, 240],
-					[1660, 370, 200], [2390, 460, 220], [2700, 375, 220]
+					[520, 460, 220], [790, 385, 180], [1400, 450, 240],
+					[1690, 365, 200], [2440, 455, 220], [2720, 370, 220]
 				],
 				"blocks": [
-					[570, 335, "El PCC está inscrito por UNESCO (ID 1121) en 6 zonas discontinuas."],
-					[1430, 320, "Caldas, Quindío, Risaralda y Valle integran el bien original UNESCO."],
-					[2810, 245, "El Huila integra la Ley 2245 de 2022 (marco nacional, distinto a UNESCO)."]
+					[620, 330, "El PCC está inscrito por UNESCO (ID 1121) en 6 zonas discontinuas."],
+					[1510, 315, "Caldas, Quindío, Risaralda y Valle integran el bien original UNESCO."],
+					[2830, 240, "El Huila integra la Ley 2245 de 2022 (marco nacional, distinto a UNESCO)."]
 				],
 				"cherries": [
-					[300, 520], [360, 520], [500, 415], [570, 415], [640, 415],
-					[820, 340], [890, 340], [1120, 460],
-					[1360, 405], [1430, 405], [1500, 405],
-					[1710, 320], [1780, 320], [2155, 455],
-					[2440, 410], [2510, 410], [2750, 325], [2820, 325],
-					[3100, 520], [3180, 520]
+					[280, 520], [330, 520], [560, 410], [620, 410], [680, 410],
+					[830, 335], [900, 335], [1120, 460],
+					[1450, 400], [1520, 400], [1590, 400],
+					[1740, 315], [1810, 315], [2155, 455],
+					[2490, 405], [2560, 405], [2770, 320], [2840, 320]
 				],
 				"enemies": [
-					[780, GROUND_Y, 560, 1000, 85],
-					[1640, GROUND_Y, 1240, 2020, 100],
-					[2650, GROUND_Y, 2290, 3100, 110]
+					[790, GROUND_Y, 520, 1000, 85, "armadillo"],
+					[1690, GROUND_Y, 1380, 2020, 105, "cusumbo"],
+					[2740, GROUND_Y, 2420, 3070, 95, "rana"]
 				],
-				"goal_x": 3420
+				"goal_x": 3450
 			}

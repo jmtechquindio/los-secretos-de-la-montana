@@ -1,10 +1,10 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player"]
-[ext_resource type="Texture2D" path="res://assets/characters/explorador.png" id="2_sprite"]
+[ext_resource type="Texture2D" path="res://assets/characters/arriero.png" id="2_sprite"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
-size = Vector2(38, 102)
+size = Vector2(44, 102)
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_player")

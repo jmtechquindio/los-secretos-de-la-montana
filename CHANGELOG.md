@@ -2,6 +2,16 @@
 
 Todos los cambios relevantes de **Los Secretos de la Montaña** se documentan en este archivo siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [1.1.0] - 2026-12-29 — Héroe Arriero, fauna del Eje Cafetero y diseño clásico de tuberías
+
+### Agregado
+- 4 nuevos sprites PNG transparentes en `assets/characters/`:
+  - `arriero.png` — héroe principal con sombrero aguadeño, ruana roja, carriel y botas.
+  - `armadillo.png` — armadillo andino patrullando el suelo.
+  - `cusumbo.png` — cusumbo / coatí andino rápido.
+  - `rana_andina.png` — rana andina saltarina.
+- **Tuberías de guadua** estilo clásico y **escalera de cajas** antes de la bandera tricolor en los 3 niveles (`scripts/world/platformer_level.gd`).
+
 ## [1.0.0] - 2026-12-29 — Rediseño arcade estilo Super Mario Bros en el Eje Cafetero
 
 ### Cambiado
