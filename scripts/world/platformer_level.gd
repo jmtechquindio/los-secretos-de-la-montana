@@ -49,6 +49,7 @@ var _end_action_btn: Button
 var _cherries: Array[Dictionary] = []
 var _blocks: Array[Dictionary] = []
 var _enemies: Array[Dictionary] = []
+var _popups: Array[Dictionary] = []
 var _goal_area: Area2D
 var _anim_time: float = 0.0
 
@@ -82,7 +83,18 @@ func _process(delta: float) -> void:
 		if float(b["bump"]) > 0.0:
 			b["bump"] = maxf(0.0, float(b["bump"]) - delta * 6.0)
 			var bn: Node2D = b["node"]
-			bn.position.y = float(b["base_y"]) - sin(float(b["bump"]) * PI) * 14.0
+			bn.position.y = float(b["base_y"]) - sin(float(b["bump"]) * PI) * 16.0
+
+	# Animar popups flotantes (+300 ¡SÚPER CAFÉ!)
+	for i in range(_popups.size() - 1, -1, -1):
+		var p: Dictionary = _popups[i]
+		p["life"] = float(p["life"]) - delta
+		var pl: Label = p["label"]
+		pl.position.y -= 58.0 * delta
+		pl.modulate.a = clampf(float(p["life"]) / 0.85, 0.0, 1.0)
+		if float(p["life"]) <= 0.0:
+			pl.queue_free()
+			_popups.remove_at(i)
 
 	# Mover animales del Eje Cafetero patrullando
 	if not level_finished:
@@ -104,6 +116,26 @@ func _process(delta: float) -> void:
 			var hop_h: float = 28.0 if str(e["kind"]) == "rana" else 5.0
 			var hop_spd: float = 5.2 if str(e["kind"]) == "rana" else 8.5
 			en.position.y = float(e["base_y"]) - absf(sin(_anim_time * hop_spd + float(e["phase"]))) * hop_h
+
+
+func _physics_process(_delta: float) -> void:
+	if _player != null and not level_finished:
+		_check_block_bumps()
+
+
+func _check_block_bumps() -> void:
+	if _player == null:
+		return
+	var head_y: float = _player.global_position.y - 102.0
+	for entry in _blocks:
+		if entry["hit"]:
+			continue
+		var bx: float = float(entry["base_x"])
+		var by: float = float(entry["base_y"])
+		var block_bottom: float = by + 26.0
+		if absf(_player.global_position.x - bx) <= 46.0:
+			if head_y <= block_bottom + 14.0 and head_y >= by - 12.0 and _player.velocity.y <= 90.0:
+				_hit_block(entry)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -295,6 +327,7 @@ func _create_question_block(x: float, y: float, fact: String) -> void:
 		"node": root_block,
 		"bg": bg,
 		"label": lbl,
+		"base_x": x,
 		"base_y": y,
 		"hit": false,
 		"bump": 0.0,
@@ -302,22 +335,41 @@ func _create_question_block(x: float, y: float, fact: String) -> void:
 	}
 	_blocks.append(entry)
 	bump_area.body_entered.connect(func(body: Node) -> void:
-		if body is PlayerController and not entry["hit"] and body.velocity.y < 0.0:
+		if body is PlayerController and not entry["hit"]:
 			_hit_block(entry)
 	)
 	add_child(root_block)
 
 
 func _hit_block(entry: Dictionary) -> void:
+	if entry["hit"]:
+		return
 	entry["hit"] = true
 	entry["bump"] = 1.0
 	(entry["bg"] as ColorRect).color = Color(0.56, 0.44, 0.30, 1.0)
 	(entry["label"] as Label).text = "✓"
-	score += 150
+	score += 300
 	cherries_collected += 1
 	AudioManager.play_sfx("block")
+	if _player != null:
+		_player.activate_super_cafe(10.0)
+	_spawn_popup(float(entry["base_x"]), float(entry["base_y"]) - 36.0, "+300 ¡SÚPER CAFÉ!", Color(1.0, 0.92, 0.34, 1.0))
 	_update_hud()
-	_show_toast("SABER PCC: " + str(entry["fact"]))
+	_show_toast("¡TINTICO PODEROSO (10s)! +300 pts  ·  " + str(entry["fact"]), 5.0)
+
+
+func _spawn_popup(x: float, y: float, text: String, col: Color) -> void:
+	var lbl: Label = Label.new()
+	lbl.text = text
+	lbl.position = Vector2(x - 110.0, y)
+	lbl.custom_minimum_size = Vector2(220, 32)
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", 22)
+	lbl.add_theme_color_override("font_color", col)
+	lbl.add_theme_color_override("font_outline_color", Color(0.05, 0.08, 0.05, 0.98))
+	lbl.add_theme_constant_override("outline_size", 6)
+	add_child(lbl)
+	_popups.append({"label": lbl, "life": 1.35})
 
 
 func _create_cherry(x: float, y: float) -> void:
@@ -405,14 +457,16 @@ func _create_enemy(x: float, y: float, min_x: float, max_x: float, speed: float,
 		if not (body is PlayerController) or entry["defeated"] or level_finished:
 			return
 		var label_name: String = str(ANIMAL_LABELS.get(kind, "el animal"))
-		# Si el arriero cae desde arriba -> ¡Rebote estilo Mario (lo esquivas sin lastimarlo)!
-		if body.velocity.y > 40.0 and body.global_position.y < area.global_position.y - 6.0:
+		# Si tienes Súper Café o caes desde arriba -> ¡Rebote / invencible +200!
+		if body.has_super_cafe() or (body.velocity.y > 40.0 and body.global_position.y < area.global_position.y - 6.0):
 			entry["defeated"] = true
 			area.visible = false
 			area.monitoring = false
-			body.bounce()
+			if not body.has_super_cafe():
+				body.bounce()
 			score += 200
 			AudioManager.play_sfx("stomp")
+			_spawn_popup(area.global_position.x, area.global_position.y - 52.0, "+200", Color(1.0, 0.96, 0.62, 1.0))
 			_update_hud()
 			_show_toast("¡Genial! +200 puntos (esquivaste a %s)" % label_name, 2.4)
 		elif not body.is_invulnerable():
@@ -474,6 +528,7 @@ func _build_player() -> void:
 	_player = packed.instantiate()
 	_player.global_position = spawn_pos
 	_player.fell_out_of_bounds.connect(_on_player_fell)
+	_player.head_bumped.connect(_check_block_bumps)
 	_camera = _player.get_node_or_null("Camera2D")
 	if _camera:
 		_camera.limit_left = 0
@@ -761,8 +816,9 @@ func _get_level_data(idx: int) -> Dictionary:
 					[1690, 365, 200], [2440, 455, 220], [2720, 370, 220]
 				],
 				"blocks": [
-					[620, 330, "El PCC está inscrito por UNESCO (ID 1121) en 6 zonas discontinuas."],
-					[1510, 315, "Caldas, Quindío, Risaralda y Valle integran el bien original UNESCO."],
+					[230, 415, "El PCC está inscrito por UNESCO (ID 1121) en 6 zonas discontinuas."],
+					[620, 330, "Caldas, Quindío, Risaralda y Valle integran el bien original UNESCO."],
+					[1510, 315, "El PCC tiene 47 municipios principales y 4 de amortiguamiento."],
 					[2830, 240, "El Huila integra la Ley 2245 de 2022 (marco nacional, distinto a UNESCO)."]
 				],
 				"cherries": [
