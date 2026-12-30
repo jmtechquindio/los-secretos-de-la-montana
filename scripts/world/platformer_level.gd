@@ -184,9 +184,9 @@ func _build_level_geometry() -> void:
 	for plat in data["platforms"]:
 		_create_solid(float(plat[0]), float(plat[1]), float(plat[2]), 26.0, Color(0.56, 0.36, 0.16, 1.0), Color(0.76, 0.56, 0.24, 1.0))
 
-	# Tuberías de guadua estilo Super Mario Bros
-	for pipe in data.get("pipes", []):
-		_create_guadua_pipe(float(pipe[0]), float(pipe[1]))
+	# Matorrales / arbustos cafeteros (obstáculos saltables)
+	for bush in data.get("pipes", []):
+		_create_coffee_bush(float(bush[0]), float(bush[1]))
 
 	# Escalera clásica antes de la bandera de meta
 	_create_staircase(float(data["goal_x"]) - 310.0)
@@ -209,27 +209,70 @@ func _build_level_geometry() -> void:
 	_create_goal(float(data["goal_x"]))
 
 
-func _create_guadua_pipe(x: float, height: float) -> void:
-	var w: float = 78.0
+func _create_coffee_bush(x: float, height: float) -> void:
+	var w: float = 92.0
 	var y: float = GROUND_Y - height
-	_create_solid(x, y, w, height, Color(0.18, 0.52, 0.24, 1.0), Color(0.32, 0.72, 0.34, 1.0))
-	# Anillo superior tipo tubería Mario + nudos de guadua
-	var lip: ColorRect = ColorRect.new()
-	lip.offset_left = x - 8.0
-	lip.offset_right = x + w + 8.0
-	lip.offset_top = y
-	lip.offset_bottom = y + 22.0
-	lip.color = Color(0.24, 0.66, 0.28, 1.0)
-	add_child(lip)
-	var border: ReferenceRect = ReferenceRect.new()
-	border.offset_left = x - 8.0
-	border.offset_right = x + w + 8.0
-	border.offset_top = y
-	border.offset_bottom = y + 22.0
-	border.border_color = Color(0.10, 0.28, 0.12, 1.0)
-	border.border_width = 3.0
-	border.editor_only = false
-	add_child(border)
+	# Colisión sólida invisible para poder saltar encima del matorral
+	_create_solid(x, y, w, height, Color(0, 0, 0, 0), Color(0, 0, 0, 0))
+
+	var root_bush: Node2D = Node2D.new()
+	root_bush.position = Vector2(x + w * 0.5, GROUND_Y)
+
+	# Tronco / ramas bajas oscuras
+	var trunk: ColorRect = ColorRect.new()
+	trunk.offset_left = -14.0
+	trunk.offset_right = 14.0
+	trunk.offset_top = -height * 0.45
+	trunk.offset_bottom = 0.0
+	trunk.color = Color(0.28, 0.18, 0.10, 1.0)
+	root_bush.add_child(trunk)
+
+	# Capas de follaje redondeado (matorral cafetero denso)
+	var puffs: Array = [
+		Vector3(-28.0, -height * 0.42, 32.0),
+		Vector3(28.0, -height * 0.42, 32.0),
+		Vector3(0.0, -height * 0.58, 40.0),
+		Vector3(-18.0, -height * 0.72, 28.0),
+		Vector3(18.0, -height * 0.72, 28.0),
+		Vector3(0.0, -height * 0.80, 26.0)
+	]
+	var colors: Array[Color] = [
+		Color(0.11, 0.34, 0.16, 1.0),
+		Color(0.12, 0.36, 0.17, 1.0),
+		Color(0.15, 0.44, 0.20, 1.0),
+		Color(0.20, 0.52, 0.24, 1.0),
+		Color(0.22, 0.56, 0.25, 1.0),
+		Color(0.28, 0.64, 0.28, 1.0)
+	]
+	for i in puffs.size():
+		var pf: Vector3 = puffs[i]
+		var poly: Polygon2D = Polygon2D.new()
+		poly.color = colors[i]
+		var pts: PackedVector2Array = PackedVector2Array()
+		for k in 12:
+			var ang: float = TAU * k / 12.0
+			pts.append(Vector2(pf.x + cos(ang) * pf.z, pf.y + sin(ang) * (pf.z * 0.82)))
+		poly.polygon = pts
+		root_bush.add_child(poly)
+
+	# Frutos / cerezas de café rojas decorativas entre las hojas
+	var berries: Array[Vector2] = [
+		Vector2(-24.0, -height * 0.52),
+		Vector2(6.0, -height * 0.74),
+		Vector2(24.0, -height * 0.48),
+		Vector2(-10.0, -height * 0.66),
+		Vector2(18.0, -height * 0.64)
+	]
+	for bp in berries:
+		var dot: ColorRect = ColorRect.new()
+		dot.offset_left = bp.x - 4.0
+		dot.offset_right = bp.x + 4.0
+		dot.offset_top = bp.y - 4.0
+		dot.offset_bottom = bp.y + 4.0
+		dot.color = Color(0.88, 0.16, 0.20, 1.0)
+		root_bush.add_child(dot)
+
+	add_child(root_bush)
 
 
 func _create_staircase(start_x: float) -> void:
